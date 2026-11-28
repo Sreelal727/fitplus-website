@@ -3,83 +3,268 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fitplus — Option 1 · Breathe</title>
-<link rel="icon" href="../assets/brand/brandmark.png">
+<title>Fitplus — Breathe</title>
+<meta name="description" content="Fitplus is a private wellness club by Hawaii: fitness, skin, physio, grooming, food and mind under one roof, with one plan for you.">
+<meta name="theme-color" content="#12322B">
+<link rel="icon" href="../assets/brand/brandmark-48.png" sizes="48x48">
+<link rel="apple-touch-icon" href="../assets/brand/brandmark-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../assets/media/leaves.webp" fetchpriority="high">
 <link rel="stylesheet" href="../shared/intro.css">
-<style>
-.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--green);color:var(--cream)}
-.hero .media{position:absolute;inset:0;transform-origin:50% 60%}
-.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero video{filter:saturate(.78) contrast(.96)}
-.hero .tint{position:absolute;inset:0;background:
-  linear-gradient(180deg,rgba(18,48,41,.42) 0%,rgba(18,48,41,.12) 40%,rgba(18,48,41,.66) 100%),
-  radial-gradient(60% 50% at 50% 52%,rgba(18,48,41,.34),rgba(18,48,41,0) 75%)}
-.hero .sub{text-shadow:0 1px 18px rgba(10,30,25,.5)}
-.hero .inner{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:0 24px}
-.hero .eyebrow{color:rgba(254,253,245,.82)}
-.hero h1{font-size:clamp(54px,9.6vw,148px);margin:26px 0 30px}
-.hero h1 .w{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(18px);transition:opacity 2s ease,filter 2.2s ease,transform 2.4s var(--ease)}
-.hero h1 em{font-style:italic;color:#F2CDB6}
-.hero .sub{max-width:44ch;margin:0 auto;color:rgba(254,253,245,.82);font-size:16.5px}
-.hero .fade{opacity:0;transform:translateY(14px);transition:opacity 2s ease,transform 2.2s var(--ease)}
-body.go .hero h1 .w{opacity:1;filter:blur(0);transform:none}
-body.go .hero .fade{opacity:1;transform:none}
-
-/* the breathing guide */
-.breath{position:absolute;left:50%;bottom:clamp(36px,7vh,70px);translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:14px}
-.breath .line{width:150px;height:1px;background:rgba(254,253,245,.22);position:relative;overflow:hidden}
-.breath .line i{position:absolute;left:50%;top:0;height:100%;width:100%;background:var(--cream);translate:-50% 0;transform:scaleX(.18);animation:breathe 10s ease-in-out infinite}
-.breath span{position:relative;height:14px;width:160px;font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:rgba(254,253,245,.78)}
-.breath span b{position:absolute;inset:0;font-weight:400;text-align:center;animation:wordIn 10s ease-in-out infinite}
-.breath span b+b{animation-name:wordOut}
-@keyframes breathe{0%,100%{transform:scaleX(.18)}40%,50%{transform:scaleX(1)}}
-@keyframes wordIn{0%,4%{opacity:0}10%,34%{opacity:1}42%,100%{opacity:0}}
-@keyframes wordOut{0%,50%{opacity:0}58%,86%{opacity:1}94%,100%{opacity:0}}
-</style>
+<link rel="stylesheet" href="../shared/breathe.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
-<body data-option="1 · Breathe" data-hero="dark">
+<body class="pre">
 
-<section class="hero" id="hero">
-  <div class="media" id="media">
-    <img class="poster" src="../assets/media/leaves.jpg" alt="">
-    <video id="vid" src="../assets/media/leaves.mp4" poster="../assets/media/leaves.jpg" muted loop playsinline autoplay preload="auto"></video>
-  </div>
-  <div class="tint"></div>
-  <div class="inner" id="inner">
-    <span class="eyebrow fade" style="transition-delay:.2s">A private wellness club · by Hawaii</span>
-    <h1 class="serif" id="h1">Breathe in. <em>Thrive on.</em></h1>
-    <p class="sub fade" style="transition-delay:1.5s">Fitness, skin, physio, styling, food and mind. Six kinds of care in one quiet place.</p>
-  </div>
-  <div class="breath fade" style="transition-delay:2.4s"><div class="line"><i></i></div><span><b>Breathe in</b><b>Breathe out</b></span></div>
-</section>
+<div class="sunlight" id="sunlight" aria-hidden="true"></div>
 
-<div id="rest"></div>
+<header class="top" id="top">
+  <a href="#hero" class="brand" aria-label="Fitplus, back to top"><img class="lg-d" src="../assets/brand/logo_dark.webp" alt=""><img class="lg-l" src="../assets/brand/logo_light.webp" alt=""></a>
+  <div class="pill">
+    <nav class="links" aria-label="Main"><a href="#story">Our story</a><a href="#pause-breath">Breathe</a><a href="#studios">A day here</a><a href="#team">Team</a><a href="#faq">FAQ</a></nav>
+    <a class="btn sm" href="#join">Enquire</a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="sheetMenu" aria-label="Open menu"><i></i><i></i></button>
+  </div>
+</header>
+<div class="menu-sheet" id="sheetMenu" hidden>
+  <nav aria-label="Menu"><a href="#story">Our story</a><a href="#pause-breath">Take a breath</a><a href="#studios">A day at Fitplus</a><a href="#how">How it works</a><a href="#team">Team</a><a href="#faq">Questions</a><a href="#join">Membership</a></nav>
+</div>
+
+<main>
+  <!-- ── hero: sunlight through leaves, with a breathing guide ── -->
+  <section class="hero" id="hero" data-tone="dark">
+    <div class="media" id="media">
+      <video id="vid" autoplay muted loop playsinline preload="auto" poster="../assets/media/leaves.webp" aria-hidden="true"><source media="(max-width: 900px)" src="../assets/media/leaves-720.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source media="(max-width: 900px)" src="../assets/media/leaves-720.h264.mp4" type="video/mp4"><source src="../assets/media/leaves-1080.av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'><source src="../assets/media/leaves-1080.h264.mp4" type="video/mp4"></video>
+    </div>
+    <canvas class="motes" id="motes" aria-hidden="true"></canvas>
+    <div class="tint"></div>
+    <div class="inner" id="inner">
+      <span class="eyebrow fade" style="--d:.2s">a private wellness club · by Hawaii</span>
+      <h1 class="disp" id="h1">Breathe in. <em>Thrive on.</em></h1>
+      <p class="sub fade" style="--d:1.5s">Fitness, skin, physio, grooming, food and mind. Six kinds of care in one quiet place.</p>
+      <div class="cta fade" style="--d:1.8s"><a class="btn mag" href="#join">Request an invitation</a><a class="btn glass mag" href="#pause-breath">Take a breath first</a></div>
+    </div>
+    <div class="breath fade" style="--d:2.4s" aria-hidden="true"><div class="line"><i></i></div><span><b>Breathe in</b><b>Breathe out</b></span></div>
+  </section>
+
+  <!-- ── the story: words fill with ink as you read ── -->
+  <section class="story cream" id="story" data-tone="light">
+    <div class="wrap">
+      <span class="ey rv">why fitplus</span>
+      <p class="disp ink" id="ink">Your coach, your skin doctor, your physio and your nutritionist, under one roof and <em>talking to each other,</em> so you never have to hold it all together alone.</p>
+      <div class="story-row">
+        <figure class="circle iris" data-speed="-6"><img src="../assets/home/hero.webp" alt="Hands holding a singing bowl in soft morning light" loading="lazy"></figure>
+        <div>
+          <p class="rv body">Most people look after themselves in pieces: a gym here, a clinic there, a salon across town. Fitplus brings it all into one quiet place, with one team and one plan.</p>
+          <ul class="figures">
+            <li class="rv"><b class="disp" data-count="6">6</b><span>studios under one roof</span></li>
+            <li class="rv d1"><b class="disp" data-count="1">1</b><span>shared plan, written with you</span></li>
+            <li class="rv d2"><b class="disp" data-count="60">60</b><span>unhurried minutes on your first visit</span></li>
+          </ul>
+        </div>
+        <figure class="circle small iris" data-speed="10"><img src="../assets/studios/skin.webp" alt="A calm skin treatment" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── take a breath: a guided breathing orb ── -->
+  <section class="room" id="pause-breath" data-tone="dark">
+    <div class="rays" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="room-copy">
+        <span class="ey rv">before anything else</span>
+        <h2 class="disp h2 split">Take one slow breath <em>with us.</em></h2>
+        <p class="rv d2 body">Every first visit at Fitplus begins the same way: a minute of quiet before a single question. Try it here. Breathe in as the circle grows, hold, and let it go as it settles.</p>
+        <button class="btn mag rv d3" id="orbBtn" type="button">Start three breaths</button>
+        <p class="hint rv d3">Turn your sound on for a soft tone.</p>
+      </div>
+      <div class="orb-wrap" aria-live="polite">
+        <div class="orb" id="orb">
+          <span class="halo h1"></span><span class="halo h2"></span><span class="halo h3"></span>
+          <svg class="prog" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96"/><circle id="orbProg" cx="100" cy="100" r="96"/></svg>
+          <div class="core"><b class="disp" id="orbWord">Breathe</b><small id="orbCount">tap start</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── philosophy: the 80 / 20 ring ── -->
+  <section class="philosophy cream" id="philosophy" data-tone="light">
+    <div class="wrap g2">
+      <div class="ring-wrap rv">
+        <svg viewBox="0 0 240 240" class="ring" aria-hidden="true">
+          <circle cx="120" cy="120" r="104" class="track"/>
+          <circle cx="120" cy="120" r="104" class="twenty" id="ring20"/>
+          <circle cx="120" cy="120" r="104" class="eighty" id="ring80"/>
+        </svg>
+        <div class="ring-num"><b class="disp"><span data-count="80">80</span>%</b><span>within you</span></div>
+      </div>
+      <div>
+        <span class="ey rv">our philosophy</span>
+        <h2 class="disp h2 split">Eighty percent of wellness is <em>within you.</em></h2>
+        <p class="rv body">Your thoughts, knowledge, mindset and daily practice make up most of how well you live. We look after the other twenty with everything we have, and help you grow the eighty.</p>
+        <ol class="art" id="art">
+          <li>Awareness</li><li>Knowledge</li><li>Willpower</li><li>Effort</li><li>Responsibility</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── vision, founder, mission ── -->
+  <section class="purpose green" id="purpose" data-tone="dark">
+    <div class="wrap g2 top-align">
+      <div>
+        <span class="ey rv">our vision</span>
+        <h2 class="disp h2 split">Wellness made simple, and <em>within everyone’s reach.</em></h2>
+        <p class="rv body">We want to help people live healthier, happier lives by bringing smart technology and complete, joined-up care together in one calm place.</p>
+        <figure class="founder rv d2">
+          <div class="circle tiny"><img src="../assets/team/muhammed-ali.webp" alt="Muhammed Ali P" loading="lazy"></div>
+          <figcaption><blockquote class="disp">“Happiness isn’t something anyone can hand us. It begins <em>within</em>, and grows through inner peace, self-acceptance and a hopeful mind.”</blockquote><cite><strong>Muhammed Ali P</strong> · CMD, Hawaii Group International</cite></figcaption>
+        </figure>
+      </div>
+      <div>
+        <span class="ey rv">our mission</span>
+        <ol class="mission">
+          <li class="rv"><span class="disp n">01</span><div><h3 class="disp">Knowledge you can trust</h3><p>Clear, honest guidance from qualified people, so you always understand what your body needs, and why.</p></div></li>
+          <li class="rv d1"><span class="disp n">02</span><div><h3 class="disp">Habits that last</h3><p>Small, steady routines in movement, food, rest and care that fit your real life and stay with you.</p></div></li>
+          <li class="rv d2"><span class="disp n">03</span><div><h3 class="disp">Growth that’s yours</h3><p>We guide and support; the change is yours. Our work is to help you become stronger, calmer and surer of yourself.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── a day at fitplus: the sun crosses the sky as you scroll through the studios ── -->
+  <section class="day" id="studios" data-tone="dark">
+    <div class="day-pin" id="dayPin">
+      <div class="sky" id="sky"><div class="glow" id="glow"></div><div class="stars" id="stars"></div></div>
+      <svg class="arc" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true"><path id="arcPath" d="M-20 400 C 220 -60, 780 -60, 1020 400"/></svg>
+      <div class="sun" id="sun" aria-hidden="true"></div>
+      <div class="horizon" aria-hidden="true"></div>
+      <div class="wrap day-head">
+        <div><span class="ey">a day at fitplus</span><h2 class="disp h2">Six rooms, from <em>first light</em> to last.</h2></div>
+        <p class="clock disp" id="clock" aria-hidden="true">7:00 <small>am</small></p>
+      </div>
+      <div class="wrap moments" id="moments">
+        <a class="moment on" href="../studios/fitness.html"><div class="circle"><img src="../assets/studios/fitness.webp" alt="" loading="lazy"></div><div><span class="no">7:00 am · Hawaii Fit Plus</span><h3 class="disp">Fitness &amp; Recovery</h3><p>Guided EMS with a coach beside you, then red light, sauna and ice bath to rebuild.</p><span class="led">Led by Sharaf Mishal · Step inside →</span></div></a>
+        <a class="moment" href="../studios/physio.html"><div class="circle"><img src="../assets/studios/physio.webp" alt="" loading="lazy"></div><div><span class="no">10:00 am · Hawaii Physio &amp; Rehab</span><h3 class="disp">Physio &amp; Rehab</h3><p>We find the cause of pain, not just the place it shows up.</p><span class="led">Led by Dr Mashood · Step inside →</span></div></a>
+        <a class="moment" href="../studios/skin.html"><div class="circle"><img src="../assets/studios/skin.webp" alt="" loading="lazy"></div><div><span class="no">12:30 pm · Hawaii Skin Clinic</span><h3 class="disp">Skin Clinic</h3><p>Every plan begins with a doctor’s consultation, not a price list.</p><span class="led">Led by Dr Salmanul Faris · Step inside →</span></div></a>
+        <a class="moment" href="../studios/cafe.html"><div class="circle"><img src="../assets/studios/cafe.jpg" alt="" loading="lazy"></div><div><span class="no">2:00 pm · Hawaii Resto-Cafe</span><h3 class="disp">Resto-Cafe</h3><p>High-protein meals cooked fresh, and half-cooked dishes to finish at home.</p><span class="led">Led by Shameer P · Step inside →</span></div></a>
+        <a class="moment" href="../studios/grooming.html"><div class="circle"><img src="../assets/studios/styling.jpg" alt="" loading="lazy"></div><div><span class="no">5:00 pm · Fitplus Salon</span><h3 class="disp">Salon &amp; Grooming</h3><p>A calm, private salon by appointment. No waiting, and no rush.</p><span class="led">Led by Sajeer · Step inside →</span></div></a>
+        <a class="moment" href="../studios/mind.html"><div class="circle"><img src="../assets/studios/mind.webp" alt="" loading="lazy"></div><div><span class="no">8:00 pm · Fitplus Counselling</span><h3 class="disp">Mind &amp; Counselling</h3><p>Private, unhurried sessions. What you share stays in the room.</p><span class="led">Led by Shifa Gafoor · Step inside →</span></div></a>
+      </div>
+      <ol class="wrap ticks" id="ticks" aria-hidden="true"><li class="on">7 am</li><li>10 am</li><li>12:30</li><li>2 pm</li><li>5 pm</li><li>8 pm</li></ol>
+    </div>
+  </section>
+
+  <!-- ── how it works: a wave that draws itself, one step per breath ── -->
+  <section class="how cream" id="how" data-tone="light">
+    <div class="wrap">
+      <span class="ey rv">how it works</span>
+      <h2 class="disp h2 split">One plan. Six specialists. <em>One of you.</em></h2>
+      <div class="wave-wrap" id="waveWrap">
+        <svg class="wave" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 80 C 100 10, 200 10, 300 80 S 500 150, 600 80 S 800 10, 900 80 S 1100 150, 1200 80"/><path class="draw" id="wave" d="M0 80 C 100 10, 200 10, 300 80 S 500 150, 600 80 S 800 10, 900 80 S 1100 150, 1200 80"/></svg>
+        <div class="steps">
+          <div class="step" data-at=".18"><span class="dot"></span><span class="ey small">first breath</span><h3 class="disp">A long, slow conversation</h3><p>Your first visit is an hour with the team: how you sleep, move, eat, feel and what you want to change.</p></div>
+          <div class="step" data-at=".5"><span class="dot"></span><span class="ey small">second breath</span><h3 class="disp">One plan, agreed together</h3><p>Your specialists sit down together and write a single plan, so your training, skin, food and recovery all pull the same way.</p></div>
+          <div class="step" data-at=".82"><span class="dot"></span><span class="ey small">every breath after</span><h3 class="disp">Living it, gently</h3><p>Sessions, meals and check-ins fit around your life. The plan changes as you do, and you always know who to ask.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── a pause: the picture opens like a pupil letting in light ── -->
+  <section class="pause" id="pause" data-tone="dark">
+    <div class="pause-pin">
+      <div class="aperture" id="aperture">
+        <img src="../assets/home/pause.jpg" alt="" loading="lazy" id="pauseImg">
+        <div class="shine" aria-hidden="true"></div>
+      </div>
+      <div class="pause-copy" id="pauseCopy"><p class="disp">Balance is a practice, <em>not a destination.</em></p><span class="ey">fitplus · thriving life</span></div>
+    </div>
+  </section>
+
+  <!-- ── team ── -->
+  <section class="team cream" id="team" data-tone="light">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="ey rv">the people</span><h2 class="disp h2 split">People who <em>remember you.</em></h2></div>
+        <p class="rv d2">One specialist leads each kind of care. You will know them by name, and they will know your story.</p>
+      </div>
+      <div class="people">
+        <article class="person"><div class="circle iris"><img src="../assets/team/sharaf-mishal.webp" alt="Sharaf Mishal" loading="lazy"></div><h3 class="disp">Sharaf Mishal</h3><a href="../studios/fitness.html">Head of Fitness</a><p>Builds every programme around one idea: the best plan is the one you can still follow on a busy week.</p></article>
+        <article class="person"><div class="circle iris"><img src="../assets/team/salmanul-faris.webp" alt="Dr Salmanul Faris" loading="lazy"></div><h3 class="disp">Dr Salmanul Faris</h3><a href="../studios/skin.html">Wellness &amp; Aesthetic Clinic</a><p>Leads skin and aesthetic care, from the first consultation to the routine you follow at home.</p></article>
+        <article class="person"><div class="circle iris"><img src="../assets/team/mashood.webp" alt="Dr Mashood" loading="lazy"></div><h3 class="disp">Dr Mashood</h3><a href="../studios/physio.html">Physiotherapist</a><p>Looks at how you move as a whole, and works with the fitness team on every return-to-training plan.</p></article>
+        <article class="person"><div class="circle iris"><img src="../assets/team/sajeer.webp" alt="Sajeer" loading="lazy"></div><h3 class="disp">Sajeer</h3><a href="../studios/grooming.html">Salon &amp; Personal Grooming</a><p>Leads the salon and grooming team, the steady hand behind every cut, shave and occasion look.</p></article>
+        <article class="person"><div class="circle iris"><img src="../assets/team/shameer.webp" alt="Shameer P" loading="lazy"></div><h3 class="disp">Shameer P</h3><a href="../studios/cafe.html">Resto-Cafe</a><p>Runs the kitchen, turning each member’s nutrition plan into food worth looking forward to.</p></article>
+        <article class="person"><div class="circle iris"><img src="../assets/team/shifa-gafoor.webp" alt="Shifa Gafoor" loading="lazy"></div><h3 class="disp">Shifa Gafoor</h3><a href="../studios/mind.html">Nutrition &amp; Counselling</a><p>Leads nutrition and counselling. What you share with her stays with her.</p></article>
+      </div>
+      <p class="note rv">Behind them: Noor Fathima, Head of Operations, and a small team of coaches, therapists, stylists, cooks and advisers, all working from the same plan for you.</p>
+    </div>
+  </section>
+
+  <!-- ── questions ── -->
+  <section class="faq deep" id="faq" data-tone="dark">
+    <div class="wrap g2 top-align">
+      <div class="side">
+        <span class="ey rv">questions</span>
+        <h2 class="disp h2 split">Asked often, <em>answered gently.</em></h2>
+        <p class="rv d2 body">Anything we haven’t covered? Ask us during your private visit, or leave your number and we’ll call.</p>
+      </div>
+      <div class="qs" id="qs">
+        <div class="q open"><button aria-expanded="true">What is EMS training?<i></i></button><div class="a"><div><p>EMS stands for electrical muscle stimulation. You wear a light suit that sends gentle pulses to your muscles while you move, so a short session guided by a coach works your whole body deeply. More in the <a href="../studios/fitness.html">Fitness studio</a>.</p></div></div></div>
+        <div class="q"><button aria-expanded="false">Who is Fitplus for?<i></i></button><div class="a"><div><p>Anyone who wants to look after themselves properly, without running between a gym, a clinic and a salon. Most members are busy people who would rather have one team that knows them than six separate appointments.</p></div></div></div>
+        <div class="q"><button aria-expanded="false">How does membership work?<i></i></button><div class="a"><div><p>Fitplus is an annual membership with a limited number of places. It starts with a private visit, where you meet the team and see the club. Fees and what is included are shared during that visit.</p></div></div></div>
+        <div class="q"><button aria-expanded="false">Can I join for just one studio?<i></i></button><div class="a"><div><p>You can start with the studios you need most. Your membership covers the whole club, so when you are ready for more, your plan simply grows to include it.</p></div></div></div>
+        <div class="q"><button aria-expanded="false">Do I need to be fit to start?<i></i></button><div class="a"><div><p>Not at all. Every plan starts from where you are today, whether that is recovering from an injury, returning after a long break, or training for something big.</p></div></div></div>
+        <div class="q"><button aria-expanded="false">What happens on my first visit?<i></i></button><div class="a"><div><p>An unhurried hour with the team. We talk about how you sleep, move, eat and feel, take a few simple measurements, and agree on what you would like to change. Your written plan follows within a week.</p></div></div></div>
+        <div class="q"><button aria-expanded="false">Are the specialists qualified clinicians?<i></i></button><div class="a"><div><p>Yes. The skin clinic is doctor-led, physiotherapy is led by a qualified physiotherapist, and nutrition and counselling by trained specialists. Coaches and stylists are experienced in their fields, and you can meet every one of them on your first visit.</p></div></div></div>
+        <div class="q"><button aria-expanded="false">Is my information kept private?<i></i></button><div class="a"><div><p>Your specialists share one plan so your care joins up, but only what is needed for it. Counselling sessions stay strictly confidential and are shared only if you choose.</p></div></div></div>
+        <div class="q"><button aria-expanded="false">Can I bring a guest or family member?<i></i></button><div class="a"><div><p>Members can bring guests to the cafe and to selected sessions. Family and couple memberships are also available, so you can share the club with the people closest to you.</p></div></div></div>
+        <div class="q"><button aria-expanded="false">Can I pause my membership?<i></i></button><div class="a"><div><p>Yes. Membership can be paused for travel, illness or pregnancy, and picks up again where you left off.</p></div></div></div>
+        <div class="q"><button aria-expanded="false">When is the club open?<i></i></button><div class="a"><div><p>Opening hours for the club and the cafe go here. Sessions are booked in advance so the club always stays quiet.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── membership: back into the leaves ── -->
+  <section class="join" id="join" data-tone="dark">
+    <img class="bgimg" id="joinImg" src="../assets/media/leaves.webp" alt="" loading="lazy">
+    <div class="tint"></div>
+    <div class="wrap g2">
+      <div>
+        <span class="ey rv">membership</span>
+        <h2 class="disp h2 split">By membership only, and <em>deliberately few.</em></h2>
+        <p class="rv d2 body">Fitplus is an annual subscription with a limited number of places, so the club stays quiet and your specialists stay available. Leave your details and we’ll call to arrange a private visit.</p>
+      </div>
+      <form class="rv d2" id="joinForm">
+        <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
+        <label>Most interested in<select name="interest"><option>Everything</option><option>Fitness &amp; Recovery</option><option>Skin Clinic</option><option>Physio &amp; Rehab</option><option>Salon &amp; Grooming</option><option>Resto-Cafe</option><option>Mind &amp; Counselling</option></select></label>
+        <button class="btn mag" type="submit">Request an invitation</button>
+        <p class="sent" role="status" hidden>Thank you. This is a demo, so nothing was sent.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="foot" data-tone="dark">
+    <div class="wrap">
+      <p class="disp bye split">Come and <em>breathe</em> with us.</p>
+      <div class="breath still" aria-hidden="true"><div class="line"><i></i></div><span><b>Breathe in</b><b>Breathe out</b></span></div>
+      <div class="cols">
+        <div><img class="logo" src="../assets/brand/logo_dark.webp" alt="Fitplus"><p>Thriving Life.<br>A wellness destination by Hawaii.</p></div>
+        <div><h4>Studios</h4><p><a href="../studios/fitness.html">Fitness &amp; Recovery</a><br><a href="../studios/skin.html">Skin Clinic</a><br><a href="../studios/physio.html">Physio &amp; Rehab</a><br><a href="../studios/grooming.html">Salon &amp; Grooming</a><br><a href="../studios/cafe.html">Resto-Cafe</a><br><a href="../studios/mind.html">Mind &amp; Counselling</a></p></div>
+        <div><h4>Explore</h4><p><a href="#story">Our story</a><br><a href="#team">Our team</a><br><a href="#faq">Questions</a></p></div>
+        <div><h4>Visit</h4><p>Club address goes here<br>City, State PIN<br>Opening hours go here</p></div>
+        <div><h4>Talk to us</h4><p>Phone goes here<br>hello@example.com</p></div>
+      </div>
+      <div class="demo"><a href="?intro=full">Replay first visit</a><a href="?intro=short">Replay return visit</a><a href="original.html">Original Breathe hero</a><a href="../">All website versions</a></div>
+    </div>
+  </footer>
+</main>
 
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="../shared/site.js"></script>
 <script src="../shared/intro.js"></script>
-<script>
-(function(){
-  var h1=document.getElementById('h1'), i=0;
-  h1.innerHTML=h1.innerHTML.replace(/(<em>)|(<\/em>)|([^\s<]+)/g,function(m,a,b,w){return a||b||'<span class="w" style="transition-delay:'+(.35+.22*i++)+'s">'+w+'</span>'});
-  var v=document.getElementById('vid');
-  function slow(){try{v.playbackRate=.6}catch(e){}}
-  v.addEventListener('loadedmetadata',slow); slow();
-  document.addEventListener('fitplus:open',function(){document.body.classList.add('go');v.play&&v.play().catch(function(){})});
-
-  /* on scroll the scene settles back: video zooms out and dims, words drift up */
-  var media=document.getElementById('media'), inner=document.getElementById('inner');
-  window.fitplusHeroScroll=function(y,H){
-    var p=Math.min(1,y/H);
-    media.style.transform='scale('+(1.0+p*.12).toFixed(4)+')';
-    media.style.opacity=(1-p*.55).toFixed(3);
-    inner.style.transform='translate3d(0,'+(y*.28).toFixed(1)+'px,0)';
-    inner.style.opacity=(1-p*1.4).toFixed(3);
-  };
-})();
-</script>
+<script src="../shared/breathe.js"></script>
 </body>
 </html>

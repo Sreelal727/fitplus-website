@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitplus — Option 1 · Breathe</title>
+<link rel="icon" href="../assets/brand/brandmark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/site.css">
+<link rel="stylesheet" href="../shared/intro.css">
+<style>
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--green);color:var(--cream)}
+.hero .media{position:absolute;inset:0;transform-origin:50% 60%}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero video{filter:saturate(.78) contrast(.96)}
+.hero .tint{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(18,48,41,.42) 0%,rgba(18,48,41,.12) 40%,rgba(18,48,41,.66) 100%),
+  radial-gradient(60% 50% at 50% 52%,rgba(18,48,41,.34),rgba(18,48,41,0) 75%)}
+.hero .sub{text-shadow:0 1px 18px rgba(10,30,25,.5)}
+.hero .inner{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:0 24px}
+.hero .eyebrow{color:rgba(254,253,245,.82)}
+.hero h1{font-size:clamp(54px,9.6vw,148px);margin:26px 0 30px}
+.hero h1 .w{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(18px);transition:opacity 2s ease,filter 2.2s ease,transform 2.4s var(--ease)}
+.hero h1 em{font-style:italic;color:#F2CDB6}
+.hero .sub{max-width:44ch;margin:0 auto;color:rgba(254,253,245,.82);font-size:16.5px}
+.hero .fade{opacity:0;transform:translateY(14px);transition:opacity 2s ease,transform 2.2s var(--ease)}
+body.go .hero h1 .w{opacity:1;filter:blur(0);transform:none}
+body.go .hero .fade{opacity:1;transform:none}
+
+/* the breathing guide */
+.breath{position:absolute;left:50%;bottom:clamp(36px,7vh,70px);translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.breath .line{width:150px;height:1px;background:rgba(254,253,245,.22);position:relative;overflow:hidden}
+.breath .line i{position:absolute;left:50%;top:0;height:100%;width:100%;background:var(--cream);translate:-50% 0;transform:scaleX(.18);animation:breathe 10s ease-in-out infinite}
+.breath span{position:relative;height:14px;width:160px;font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:rgba(254,253,245,.78)}
+.breath span b{position:absolute;inset:0;font-weight:400;text-align:center;animation:wordIn 10s ease-in-out infinite}
+.breath span b+b{animation-name:wordOut}
+@keyframes breathe{0%,100%{transform:scaleX(.18)}40%,50%{transform:scaleX(1)}}
+@keyframes wordIn{0%,4%{opacity:0}10%,34%{opacity:1}42%,100%{opacity:0}}
+@keyframes wordOut{0%,50%{opacity:0}58%,86%{opacity:1}94%,100%{opacity:0}}
+</style>
+</head>
+<body data-option="1 · Breathe" data-hero="dark">
+
+<section class="hero" id="hero">
+  <div class="media" id="media">
+    <img class="poster" src="../assets/media/leaves.jpg" alt="">
+    <video id="vid" src="../assets/media/leaves.mp4" poster="../assets/media/leaves.jpg" muted loop playsinline autoplay preload="auto"></video>
+  </div>
+  <div class="tint"></div>
+  <div class="inner" id="inner">
+    <span class="eyebrow fade" style="transition-delay:.2s">A private wellness club · by Hawaii</span>
+    <h1 class="serif" id="h1">Breathe in. <em>Thrive on.</em></h1>
+    <p class="sub fade" style="transition-delay:1.5s">Fitness, skin, physio, styling, food and mind. Six kinds of care in one quiet place.</p>
+  </div>
+  <div class="breath fade" style="transition-delay:2.4s"><div class="line"><i></i></div><span><b>Breathe in</b><b>Breathe out</b></span></div>
+</section>
+
+<div id="rest"></div>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../shared/site.js"></script>
+<script src="../shared/intro.js"></script>
+<script>
+(function(){
+  var h1=document.getElementById('h1'), i=0;
+  h1.innerHTML=h1.innerHTML.replace(/(<em>)|(<\/em>)|([^\s<]+)/g,function(m,a,b,w){return a||b||'<span class="w" style="transition-delay:'+(.35+.22*i++)+'s">'+w+'</span>'});
+  var v=document.getElementById('vid');
+  function slow(){try{v.playbackRate=.6}catch(e){}}
+  v.addEventListener('loadedmetadata',slow); slow();
+  document.addEventListener('fitplus:open',function(){document.body.classList.add('go');v.play&&v.play().catch(function(){})});
+
+  /* on scroll the scene settles back: video zooms out and dims, words drift up */
+  var media=document.getElementById('media'), inner=document.getElementById('inner');
+  window.fitplusHeroScroll=function(y,H){
+    var p=Math.min(1,y/H);
+    media.style.transform='scale('+(1.0+p*.12).toFixed(4)+')';
+    media.style.opacity=(1-p*.55).toFixed(3);
+    inner.style.transform='translate3d(0,'+(y*.28).toFixed(1)+'px,0)';
+    inner.style.opacity=(1-p*1.4).toFixed(3);
+  };
+})();
+</script>
+</body>
+</html>
