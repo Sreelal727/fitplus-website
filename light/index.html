@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitplus — Option 2 · Light &amp; Shadow</title>
+<link rel="icon" href="../assets/brand/brandmark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/site.css">
+<link rel="stylesheet" href="../shared/intro.css">
+<style>
+body{background:#F4F0E8}
+.hero{position:relative;min-height:100svh;overflow:hidden;background:linear-gradient(112deg,#F9F6EF 0%,#F4EFE6 55%,#EEE7DB 100%);display:flex;align-items:center;isolation:isolate}
+
+/* real window light and a plant's shadow on the wall (photo-based), moving like a light breeze */
+.wall{position:absolute;inset:-6%;pointer-events:none;z-index:3;mix-blend-mode:multiply;transition:transform 2.6s var(--ease)}
+.wall img{position:absolute;right:-4%;top:-6%;width:78%;max-width:none;opacity:.42;transform-origin:85% 0;animation:breeze 11s ease-in-out infinite}
+.wall img.soft{right:-10%;top:-2%;width:84%;opacity:.12;filter:blur(10px);animation:breeze 15s ease-in-out -4s infinite reverse}
+@keyframes breeze{0%,100%{transform:rotate(0) translate(0,0)}30%{transform:rotate(.9deg) translate(-.6%,.4%)}65%{transform:rotate(-.6deg) translate(.5%,-.3%)}}
+.glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55% 70% at 62% 30%,rgba(255,250,236,.9),rgba(255,250,236,0) 70%);animation:glow 14s ease-in-out infinite alternate}
+@keyframes glow{to{transform:translate(-3%,2%);opacity:.75}}
+
+.hero .wrap{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding-top:110px;padding-bottom:70px}
+.copy{position:relative;z-index:4}
+.hero h1{font-size:clamp(50px,7.2vw,112px);margin:26px 0 28px}
+.hero h1 em{color:var(--sage)}
+.hero .sub{max-width:40ch;color:var(--muted);font-size:17px;margin-bottom:38px}
+.lines span{display:block;overflow:hidden;padding-bottom:.1em}
+.lines span i{display:block;font-style:normal;transform:translateY(108%);transition:transform 1.9s var(--ease)}
+.hero .fade{opacity:0;transform:translateY(14px);transition:opacity 1.8s ease,transform 2s var(--ease)}
+body.go .lines span i{transform:none}
+body.go .hero .fade{opacity:1;transform:none}
+.links{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.links a.more{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--rust);padding-bottom:4px}
+
+/* ── the picture, three ways ── */
+.pic{position:relative;justify-self:end;width:100%}
+.pic img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.note{position:absolute;z-index:5;background:rgba(254,253,245,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:14px;padding:15px 20px;font-size:13.5px;color:var(--muted);line-height:1.45;box-shadow:0 20px 50px rgba(63,52,45,.1);animation:float 8s ease-in-out infinite}
+.note b{display:block;font-family:var(--serif);font-weight:400;font-size:20px;color:var(--ink)}
+@keyframes float{50%{translate:0 -8px}}
+
+/* 1. Melt — a large picture with no hard edge; it fades into the wall */
+[data-look="melt"] .hero .wrap{grid-template-columns:1fr .1fr;position:static}
+[data-look="melt"] .pic{position:absolute;right:0;top:0;bottom:0;width:58%;z-index:1;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%),linear-gradient(0deg,transparent 0%,#000 22%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 38%),linear-gradient(0deg,transparent 0%,#000 22%,#000 86%,transparent 100%);mask-composite:intersect;
+  opacity:0;transition:opacity 2.6s ease .2s}
+[data-look="melt"] .pic img{object-position:60% 30%;transform:scale(1.08);transition:transform 6s var(--ease) .2s;filter:saturate(.85) sepia(.06)}
+[data-look="melt"] body.go .pic,body.go[data-look="melt"] .pic{opacity:1}
+body.go[data-look="melt"] .pic img{transform:scale(1)}
+[data-look="melt"] .note{left:47%;bottom:13%}
+[data-look="melt"] .pic .serum{display:none}
+
+/* 2. Window — a tall pane with a thin frame line, like looking through a window */
+[data-look="window"] .pic{width:min(100%,440px);aspect-ratio:3/4.1}
+[data-look="window"] .pic .main{position:absolute;inset:0;border-radius:4px;overflow:hidden;clip-path:inset(100% 0 0 0);transition:clip-path 2.4s var(--ease) .3s}
+[data-look="window"] .pic::before{content:"";position:absolute;inset:-18px -18px 18px 18px;border:1px solid rgba(179,106,67,.45);border-radius:2px;opacity:0;transition:opacity 2s ease 1.4s,inset 2.4s var(--ease) 1.2s}
+[data-look="window"] .pic::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(254,253,245,.55);z-index:2;opacity:0;transition:opacity 2s ease 2s}
+body.go[data-look="window"] .pic .main{clip-path:inset(0 0 0 0)}
+body.go[data-look="window"] .pic::before{opacity:1;inset:-22px -22px 22px 22px}
+body.go[data-look="window"] .pic::after{opacity:1}
+[data-look="window"] .main img{transform:scale(1.12);transition:transform 4.5s var(--ease) .3s}
+body.go[data-look="window"] .main img{transform:scale(1)}
+[data-look="window"] .note{left:-34%;bottom:10%}
+[data-look="window"] .pic .serum{display:none}
+
+/* 3. Pair — two soft-cornered pictures that drift at slightly different speeds */
+[data-look="pair"] .pic{width:min(100%,480px);aspect-ratio:4/4.6;margin-right:2%}
+[data-look="pair"] .pic .main{position:absolute;right:0;top:0;width:78%;height:88%;border-radius:28px;overflow:hidden;opacity:0;transform:translateY(40px);transition:opacity 2s ease .3s,transform 2.4s var(--ease) .3s}
+[data-look="pair"] .pic .serum{position:absolute;left:0;bottom:0;width:44%;aspect-ratio:3/3.6;border-radius:22px;overflow:hidden;border:8px solid #F7F3EC;box-shadow:0 30px 60px rgba(63,52,45,.14);opacity:0;transform:translateY(60px);transition:opacity 2s ease .9s,transform 2.6s var(--ease) .9s}
+body.go[data-look="pair"] .pic .main,body.go[data-look="pair"] .pic .serum{opacity:1;transform:none}
+[data-look="pair"] .pic .main img,[data-look="pair"] .pic .serum img{transition:translate 1.6s var(--ease)}
+[data-look="pair"] .note{right:-6%;bottom:4%}
+
+/* switch between the three looks while reviewing */
+.looks{position:fixed;z-index:60;left:50%;bottom:22px;translate:-50% 0;display:flex;gap:4px;padding:5px;border-radius:99px;background:rgba(254,253,245,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 12px 40px rgba(63,52,45,.14);font-size:12px;opacity:0;transition:opacity 1.2s ease 1.5s}
+body.go .looks{opacity:1}
+.looks span{padding:9px 6px 9px 14px;color:var(--muted);letter-spacing:.06em}
+.looks a{padding:9px 16px;border-radius:99px;color:var(--ink);transition:background .4s,color .4s}
+.looks a.on{background:var(--green);color:var(--cream)}
+
+@media(max-width:900px){
+  .hero .wrap,[data-look="melt"] .hero .wrap{grid-template-columns:1fr;gap:48px;padding-top:120px;padding-bottom:110px}
+  .pic{justify-self:center}
+  [data-look="melt"] .pic{position:relative;width:auto;height:420px;margin:0 -20px;
+    -webkit-mask-image:linear-gradient(0deg,transparent 0%,#000 30%,#000 75%,transparent 100%);mask-image:linear-gradient(0deg,transparent 0%,#000 30%,#000 75%,transparent 100%);-webkit-mask-composite:source-over;mask-composite:add}
+  [data-look="melt"] .note{left:20px;bottom:8%}
+  [data-look="window"] .pic{width:min(82%,360px)}
+  [data-look="window"] .note{left:-8%;bottom:-6%}
+  [data-look="pair"] .note{right:0;bottom:-8%}
+  .wall img{width:150%;right:-50%}
+  .wall img.soft{display:none}
+  .looks span{display:none}
+}
+</style>
+</head>
+<body data-option="2 · Light &amp; Shadow" data-hero="light">
+
+<section class="hero" id="hero">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="copy">
+      <span class="eyebrow fade" style="transition-delay:.1s">A private wellness club · by Hawaii</span>
+      <h1 class="serif lines"><span><i style="transition-delay:.25s">Slow light,</i></span><span><i style="transition-delay:.45s"><em>gentle care.</em></i></span></h1>
+      <p class="sub fade" style="transition-delay:.9s">Fitness, skin, physio, styling, food and mind. One calm, sunlit place where every specialist knows you by name.</p>
+      <div class="links fade" style="transition-delay:1.2s"><a class="btn" href="#join">Request an invitation <i></i></a><a class="more" href="#care">Explore the club</a></div>
+    </div>
+    <div class="pic" id="pic">
+      <div class="main"><img src="../assets/light/robe.jpg" alt=""></div>
+      <div class="serum"><img src="../assets/light/serum.jpg" alt=""></div>
+      <div class="note fade" style="transition-delay:2s"><b>Take your time.</b>Nobody rushes here.</div>
+    </div>
+  </div>
+  <div class="wall" id="wall" aria-hidden="true"><img class="soft" src="../assets/light/shadow.webp" alt=""><img src="../assets/light/shadow.webp" alt=""></div>
+</section>
+
+<nav class="looks" id="looks"><span>Picture style</span><a data-l="melt">Melt</a><a data-l="window">Window</a><a data-l="pair">Pair</a></nav>
+
+<div id="rest"></div>
+
+<script>
+  /* which picture style to show: ?look=melt | window | pair (set before anything paints) */
+  (function(){var l=new URLSearchParams(location.search).get('look');if(['melt','window','pair'].indexOf(l)<0)l='melt';document.documentElement.dataset.look=l;document.body.dataset.look=l})();
+</script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../shared/site.js"></script>
+<script src="../shared/intro.js"></script>
+<script>
+(function(){
+  var look=document.body.dataset.look;
+  document.querySelectorAll('#looks a').forEach(function(a){
+    a.classList.toggle('on',a.dataset.l===look);
+    a.href='?look='+a.dataset.l+'&intro=off';
+  });
+  document.addEventListener('fitplus:open',function(){document.body.classList.add('go')});
+
+  /* the shadows and pictures lean gently with the pointer, like walking past a window */
+  var wall=document.getElementById('wall'), main=document.querySelector('.pic .main img'), serum=document.querySelector('.pic .serum img');
+  addEventListener('pointermove',function(e){
+    var x=e.clientX/innerWidth-.5, y=e.clientY/innerHeight-.5;
+    wall.style.transform='translate3d('+(x*-26).toFixed(1)+'px,'+(y*-16).toFixed(1)+'px,0)';
+    if(look==='pair'){main.style.translate=(x*-10).toFixed(1)+'px '+(y*-8).toFixed(1)+'px';serum.style.translate=(x*14).toFixed(1)+'px '+(y*10).toFixed(1)+'px'}
+  });
+})();
+</script>
+</body>
+</html>

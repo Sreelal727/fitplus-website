@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitplus — Thriving Life</title>
+<meta name="description" content="Fitplus is a private wellness club by Hawaii: fitness, skincare, physio, styling, food and mind under one roof.">
+<link rel="icon" href="../assets/brand/brandmark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/intro.css">
+<style>
+@font-face{font-family:"Inter";src:url(../assets/fonts/Inter-400.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(../assets/fonts/Inter-500.ttf) format("truetype");font-weight:500;font-display:swap}
+:root{
+  --ink:#3F342D; --muted:#7A6F64; --cream:#FEFDF5; --sage:#627053; --rust:#B36A43; --green:#1B473D;
+  --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1); --slow:cubic-bezier(.25,.6,.15,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+/* the page colour is set by script as you scroll, so the whole site is one slowly changing wall */
+body{background:#F6F2EA;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(22px,4vw,44px)}
+.eyebrow{font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:#2E5A4F}
+.serif{font-family:var(--serif);font-weight:300;letter-spacing:-.015em;line-height:1.06}
+em{font-style:italic}
+main{position:relative}
+
+/* soft reveal: things surface like they're coming into focus */
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1.4s ease,transform 1.6s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.15s!important}.d2{transition-delay:.3s!important}.d3{transition-delay:.45s!important}.d4{transition-delay:.6s!important}
+
+/* ── header ── */
+.top{position:fixed;top:0;left:0;right:0;z-index:50;transition:color 1.2s ease,transform 1s var(--ease),background 1s ease,opacity 1.4s ease .6s}
+.top .in{display:flex;align-items:center;justify-content:space-between;height:84px;max-width:1240px;margin:0 auto;padding:0 clamp(22px,4vw,44px)}
+.top .logo{height:18px;width:auto}
+.top .logo.d{display:none}
+.top nav{display:flex;gap:32px}
+.top nav a,.top .cta{font-size:11.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+.top nav a{opacity:.72;transition:opacity .4s}.top nav a:hover{opacity:1}
+.top .cta{padding:12px 22px;border-radius:99px;border:1px solid currentColor}
+.top.scrolled{background:linear-gradient(180deg,var(--bgc,rgba(246,242,234,.9)) 0%,rgba(0,0,0,0) 100%)}
+.top.hide{transform:translateY(-100%)}
+body.dark .top{color:var(--cream)}
+body.dark .top .logo.l{display:none}body.dark .top .logo.d{display:block}
+body.pre .top{opacity:0}
+
+/* ── window light and leaf shadows that stay with you down the page ── */
+.wall{position:fixed;inset:-8% -6%;pointer-events:none;z-index:30;mix-blend-mode:multiply;transition:opacity 1.6s ease}
+.wall .lean{position:absolute;inset:0;transition:transform 2.6s var(--ease)}
+.wall img{position:absolute;right:-4%;top:-6%;width:78%;max-width:none;opacity:.4;transform-origin:85% 0;animation:breeze 11s ease-in-out infinite}
+.wall img.soft{right:-10%;top:-2%;width:84%;opacity:.12;filter:blur(10px);animation:breeze 15s ease-in-out -4s infinite reverse}
+@keyframes breeze{0%,100%{transform:rotate(0) translate(0,0)}30%{transform:rotate(.9deg) translate(-.6%,.4%)}65%{transform:rotate(-.6deg) translate(.5%,-.3%)}}
+
+/* ── 1 · hero (Melt) ── */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center}
+.glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(55% 70% at 62% 30%,rgba(255,250,236,.9),rgba(255,250,236,0) 70%);animation:glow 14s ease-in-out infinite alternate}
+@keyframes glow{to{transform:translate(-3%,2%);opacity:.75}}
+.hero .copy{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;padding:110px clamp(22px,4vw,44px) 70px}
+.hero .copy>div{max-width:560px}
+.hero h1{font-size:clamp(50px,7.2vw,112px);margin:26px 0 28px}
+.hero h1 em{color:var(--green)}
+.hero .sub{max-width:40ch;color:var(--muted);font-size:17px;margin-bottom:38px}
+.lines span{display:block;overflow:hidden;padding-bottom:.1em}
+.lines span i{display:block;font-style:normal;transform:translateY(108%);transition:transform 1.9s var(--ease)}
+.hero .fade{opacity:0;transform:translateY(14px);transition:opacity 1.8s ease,transform 2s var(--ease)}
+body.go .lines span i{transform:none}
+body.go .hero .fade{opacity:1;transform:none}
+.links{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:18px 32px;border-radius:99px;background:var(--green);color:var(--cream);font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;transition:background .6s,transform .8s var(--ease)}
+.btn:hover{background:var(--sage);transform:translateY(-2px)}
+.btn i{width:10px;height:10px;position:relative}
+.btn i::before,.btn i::after{content:"";position:absolute;background:currentColor}
+.btn i::before{left:0;right:0;top:4px;height:2px}.btn i::after{top:0;bottom:0;left:4px;width:2px}
+.more{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid var(--rust);padding-bottom:4px}
+.melt{position:absolute;right:0;top:0;bottom:0;width:58%;opacity:0;transition:opacity 2.6s ease .2s;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%),linear-gradient(0deg,transparent 0%,#000 30%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 38%),linear-gradient(0deg,transparent 0%,#000 30%,#000 86%,transparent 100%);mask-composite:intersect}
+.melt img{width:100%;height:100%;object-fit:cover;object-position:60% 30%;filter:saturate(.85);transform:scale(1.08);transition:transform 6s var(--ease) .2s}
+body.go .melt{opacity:1}body.go .melt img{transform:scale(1)}
+.note{position:absolute;z-index:3;left:47%;bottom:14%;background:rgba(254,253,245,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:14px;padding:15px 20px;font-size:13.5px;color:var(--muted);line-height:1.45;box-shadow:0 20px 50px rgba(63,52,45,.1);animation:float 8s ease-in-out infinite}
+.note b{display:block;font-family:var(--serif);font-weight:400;font-size:20px;color:var(--ink)}
+@keyframes float{50%{translate:0 -8px}}
+.cue{position:absolute;left:50%;bottom:28px;width:1px;height:56px;overflow:hidden;opacity:0;transition:opacity 2s ease 2.4s}
+.cue::after{content:"";position:absolute;inset:0;background:var(--rust);animation:cue 2.8s var(--slow) infinite}
+@keyframes cue{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
+body.go .cue{opacity:1}
+
+/* ── 2 · statement ── */
+.statement{padding:clamp(120px,16vw,200px) 0 clamp(90px,12vw,150px);text-align:center}
+.mark{display:block;width:16px;height:16px;margin:0 auto 34px;position:relative}
+.mark::before,.mark::after{content:"";position:absolute;background:var(--rust);border-radius:1px}
+.mark::before{left:0;right:0;top:6.5px;height:3px}.mark::after{top:0;bottom:0;left:6.5px;width:3px}
+.statement p{font-family:var(--serif);font-weight:300;font-size:clamp(28px,3.9vw,54px);line-height:1.28;letter-spacing:-.012em;max-width:23ch;margin:0 auto}
+.statement p .w{opacity:.3;transition:opacity .9s ease}
+.statement p .w.lit{opacity:1}
+.statement p em{color:var(--green)}
+
+/* ── 2b · why we exist: founder's belief, vision, mission and the 80/20 ── */
+.purpose{padding:clamp(40px,6vw,80px) 0 clamp(120px,15vw,200px)}
+.founder{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(40px,7vw,110px);align-items:center}
+.founder figure{width:min(100%,360px);aspect-ratio:9/10;justify-self:center;
+  -webkit-mask-image:radial-gradient(closest-side at 50% 48%,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 48%,#000 55%,transparent 100%)}
+.founder figure img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter: saturate(.85)}
+.founder blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(28px,3.3vw,46px);line-height:1.25;letter-spacing:-.012em;margin:22px 0 28px;max-width:22ch}
+.founder blockquote em{color:var(--green)}
+.founder cite{font-style:normal;display:flex;align-items:center;gap:14px;font-size:14px;color:var(--muted)}
+.founder cite b{font-weight:500;color:var(--ink)}
+.founder cite::before{content:"";width:34px;height:1px;background:var(--rust)}
+.vision{text-align:center;margin:clamp(110px,14vw,180px) auto 0;max-width:900px}
+.vision h2{font-size:clamp(40px,5.6vw,80px);margin:22px 0 26px}
+.vision h2 em{color:var(--green)}
+.vision p{color:var(--muted);font-size:17.5px;max-width:52ch;margin:0 auto}
+.mission{margin-top:clamp(90px,11vw,140px)}
+.mission .eyebrow{display:block;text-align:center;margin-bottom:40px}
+.mission ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(26px,4vw,60px)}
+.mission li{position:relative;padding-top:30px;border-top:1px solid rgba(63,52,45,.14)}
+.mission li::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--rust);transition:width 1.8s var(--ease) .3s}
+.mission li.in::before{width:100%}
+.mission small{font-size:11px;letter-spacing:.22em;color:var(--rust)}
+.mission h3{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.5vw,34px);line-height:1.15;margin:12px 0 12px}
+.mission p{color:var(--muted);max-width:34ch}
+.ratio{margin-top:clamp(110px,14vw,180px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:0 clamp(40px,7vw,110px);align-items:start}
+.ratio h2{font-size:clamp(34px,4.2vw,58px);margin-top:20px;max-width:11ch}
+.ratio h2 em{color:var(--green)}
+.bar{display:flex;height:4px;margin-top:8px;margin-bottom:26px;background:rgba(63,52,45,.1);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;transition:width 2.4s var(--ease)}
+.bar i:first-child{background:var(--green)}.bar i:last-child{background:var(--rust);transition-delay:1.4s}
+.ratio.in .bar i:first-child{width:80%}.ratio.in .bar i:last-child{width:20%}
+.split{display:grid;grid-template-columns:4fr 1.6fr;gap:30px}
+.split b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(44px,5vw,72px);line-height:1;letter-spacing:-.02em}
+.split div:first-child b{color:var(--green)}.split div:last-child b{color:var(--rust)}
+.split small{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin:12px 0 8px}
+.split p{color:var(--muted);font-size:15px;max-width:40ch}
+.ratio .after{grid-column:2;font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(22px,2.1vw,28px);line-height:1.35;margin-top:18px;max-width:30ch}
+.art{margin-top:clamp(100px,12vw,160px);text-align:center}
+.art ul{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:12px clamp(18px,3vw,40px);margin-top:26px}
+.art li{display:flex;align-items:center;gap:clamp(18px,3vw,40px);font-family:var(--serif);font-weight:300;font-size:clamp(24px,3vw,42px);letter-spacing:-.01em}
+.art li+li::before{content:"";width:10px;height:10px;opacity:.8;
+  background:linear-gradient(var(--rust),var(--rust)) center/100% 2px no-repeat,linear-gradient(var(--rust),var(--rust)) center/2px 100% no-repeat}
+
+/* ── 3 · six kinds of care (the page holds still while the six areas pass) ── */
+.care{position:relative;height:calc(100vh + 6 * 75vh)}
+.care .stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.care .pics{position:absolute;right:0;top:0;bottom:0;width:60%}
+.care .pics figure{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 40%,#000 92%,transparent 100%),linear-gradient(0deg,transparent 0%,#000 26%,#000 74%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 40%,#000 92%,transparent 100%),linear-gradient(0deg,transparent 0%,#000 26%,#000 74%,transparent 100%);mask-composite:intersect}
+.care .pics figure.on{opacity:1}
+.care .pics img{width:100%;height:100%;object-fit:cover;filter:saturate(.84);transform:scale(1.1);transition:transform 6s var(--slow)}
+.care .pics figure.on img{transform:scale(1.02)}
+.care .text{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;max-width:1240px;margin:0 auto;padding:0 clamp(22px,4vw,44px)}
+.care h2{font-size:clamp(34px,4.2vw,58px);margin:20px 0 46px;max-width:12ch}
+.care h2 em{color:var(--green)}
+.care ol{list-style:none;position:relative;padding-left:34px;max-width:440px}
+.care ol::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:1px;background:rgba(63,52,45,.14)}
+.care .rail{position:absolute;left:4px;top:8px;width:1px;background:var(--rust);height:0}
+.care li{position:relative;padding:9px 0}
+.care li b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(22px,2.3vw,32px);line-height:1.2;color:rgba(63,52,45,.3);transition:color 1s ease,transform 1.2s var(--ease);transform-origin:left}
+.care li span{display:block;max-height:0;overflow:hidden;opacity:0;color:var(--muted);font-size:15px;max-width:34ch;transition:max-height 1.2s var(--ease),opacity 1s ease,margin 1.2s var(--ease)}
+.care li.on b{color:var(--ink)}
+.care li.on span{max-height:90px;opacity:1;margin:6px 0 8px}
+.care li::before{content:"";position:absolute;left:-34px;top:22px;width:9px;height:9px;border-radius:50%;background:#EFEBE1;border:1px solid rgba(63,52,45,.25);transition:background .8s,border-color .8s}
+.care li.on::before{background:var(--rust);border-color:var(--rust)}
+
+/* ── 4 · how it works: one line connects everything ── */
+.way{position:relative;padding:clamp(100px,14vw,170px) 0}
+.way .head{text-align:center;margin-bottom:clamp(60px,8vw,100px)}
+.way h2{font-size:clamp(36px,4.8vw,66px);margin-top:20px}
+.way h2 em{color:var(--green)}
+.steps{position:relative;max-width:980px;margin:0 auto}
+.steps svg{position:absolute;left:50%;top:0;height:100%;width:2px;translate:-50% 0;overflow:visible}
+.steps svg line{stroke:var(--rust);stroke-width:1.2}
+.steps svg .base{stroke:rgba(63,52,45,.12)}
+.step{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:110px;padding:34px 0}
+.step .t{grid-column:1;text-align:right}
+.step:nth-child(odd) .t{grid-column:2;text-align:left}
+.step small{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--rust)}
+.step h3{font-family:var(--serif);font-weight:300;font-size:clamp(28px,3vw,42px);line-height:1.1;margin:8px 0 10px}
+.step p{color:var(--muted);max-width:36ch;display:inline-block}
+.step .node{position:absolute;left:50%;top:50px;width:15px;height:15px;translate:-50% 0;background:#ECEDE4;border-radius:50%;transition:background 1s}
+.step .node::before,.step .node::after{content:"";position:absolute;background:var(--rust);border-radius:1px;opacity:.35;transition:opacity 1s}
+.step .node::before{left:2px;right:2px;top:6px;height:3px}.step .node::after{top:2px;bottom:2px;left:6px;width:3px}
+.step.in .node::before,.step.in .node::after{opacity:1}
+
+/* ── 5 · a pause: one picture that rises out of the wall and sinks back into it ── */
+.pause{position:relative;height:clamp(560px,105vh,960px);display:grid;place-items:center;text-align:center;overflow:hidden}
+.pause .img{position:absolute;inset:0;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 28%,#000 72%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,transparent 0%,#000 28%,#000 72%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%);mask-composite:intersect}
+.pause .img img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;filter:saturate(.72) brightness(.92)}
+.pause blockquote{position:relative;font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(32px,4.8vw,68px);line-height:1.14;max-width:16ch;padding:0 24px;color:var(--cream);text-shadow:0 2px 30px rgba(40,30,20,.35)}
+.pause small{display:block;position:relative;margin-top:24px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(254,253,245,.85)}
+
+/* ── 3b · inside each studio: long chapters, the picture melting into the wall on one side ── */
+.studios-intro{padding:clamp(110px,14vw,180px) 0 clamp(20px,3vw,40px);text-align:center}
+.studios-intro h2{font-size:clamp(36px,4.8vw,66px);margin:20px auto 22px;max-width:15ch}
+.studios-intro h2 em{color:var(--green)}
+.studios-intro p{color:var(--muted);max-width:50ch;margin:0 auto}
+.studio{position:relative;display:grid;grid-template-columns:55% 45%;align-items:center;min-height:clamp(640px,100vh,980px)}
+.studio .ph{position:relative;height:clamp(520px,88vh,880px);overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 50%,transparent 100%),linear-gradient(0deg,transparent 0%,#000 22%,#000 78%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,#000 0%,#000 50%,transparent 100%),linear-gradient(0deg,transparent 0%,#000 22%,#000 78%,transparent 100%);mask-composite:intersect}
+.studio .ph img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;filter:saturate(.82)}
+.studio .tx{position:relative;padding:70px clamp(22px,5vw,80px) 70px clamp(8px,1.5vw,24px);max-width:620px}
+.studio.flip{grid-template-columns:45% 55%}
+.studio.flip .ph{order:2;
+  -webkit-mask-image:linear-gradient(270deg,#000 0%,#000 50%,transparent 100%),linear-gradient(0deg,transparent 0%,#000 22%,#000 78%,transparent 100%);
+  mask-image:linear-gradient(270deg,#000 0%,#000 50%,transparent 100%),linear-gradient(0deg,transparent 0%,#000 22%,#000 78%,transparent 100%)}
+.studio.flip .tx{justify-self:end;padding:70px clamp(8px,1.5vw,24px) 70px clamp(22px,5vw,80px)}
+.studio .num{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(72px,8vw,128px);line-height:.8;color:rgba(179,106,67,.17);margin-bottom:22px}
+.studio h3{font-family:var(--serif);font-weight:300;font-size:clamp(32px,3.6vw,52px);line-height:1.08;letter-spacing:-.015em;margin:14px 0 20px}
+.studio h3 em{color:var(--green)}
+.studio .lede{color:var(--muted);font-size:16.5px;max-width:46ch}
+.offer{list-style:none;margin:34px 0;border-top:1px solid rgba(63,52,45,.12)}
+.offer li{display:grid;grid-template-columns:12px 1fr;gap:2px 16px;padding:15px 0;border-bottom:1px solid rgba(63,52,45,.12)}
+.offer li::before{content:"";grid-row:span 2;width:9px;height:9px;margin-top:9px;opacity:.85;
+  background:linear-gradient(var(--rust),var(--rust)) center/100% 2px no-repeat,linear-gradient(var(--rust),var(--rust)) center/2px 100% no-repeat}
+.offer b{font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.35}
+.offer span{grid-column:2;color:var(--muted);font-size:14.5px;line-height:1.55}
+.offer.short{margin:28px 0 26px}
+.offer.short li{padding:11px 0;align-items:center}
+.offer.short li::before{grid-row:auto;margin-top:0}
+.offer.short b{font-size:18px}
+.meta{display:flex;gap:18px 44px;flex-wrap:wrap}
+.meta small{display:block;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--rust);margin-bottom:4px}
+.meta b{font-weight:500;font-size:15px}
+.meta a{border-bottom:1px solid rgba(63,52,45,.25);transition:border-color .5s}.meta a:hover{border-color:var(--rust)}
+.visit{display:inline-flex;align-items:center;gap:16px;margin-top:34px;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;padding:16px 26px;border-radius:99px;border:1px solid rgba(63,52,45,.3);transition:background .6s,color .6s,border-color .6s}
+.visit i{width:24px;height:1px;background:currentColor;position:relative;transition:width .7s var(--ease)}
+.visit i::after{content:"";position:absolute;right:0;top:-3.5px;width:7px;height:7px;border-right:1px solid currentColor;border-top:1px solid currentColor;transform:rotate(45deg)}
+.visit:hover{background:var(--green);border-color:var(--green);color:var(--cream)}.visit:hover i{width:34px}
+.veil{position:fixed;inset:0;z-index:200;pointer-events:none;background:#F2EDE4;opacity:0;transition:opacity .6s ease}
+body.leaving .veil{opacity:1}
+
+/* ── 6 · our experts: one portrait that changes as you read down the names ── */
+.experts{padding:clamp(90px,12vw,150px) 0 clamp(80px,10vw,130px)}
+.experts .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:clamp(50px,7vw,90px)}
+.experts h2{font-size:clamp(36px,4.8vw,66px);margin-top:20px}
+.experts h2 em{color:var(--green)}
+.experts .head p{max-width:36ch;color:var(--muted)}
+.roster{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,7vw,110px);align-items:start}
+.portrait{position:sticky;top:15vh;width:100%;max-width:400px;aspect-ratio:3/4;justify-self:center}
+.portrait figure{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;
+  -webkit-mask-image:radial-gradient(closest-side at 50% 46%,#000 50%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 46%,#000 50%,transparent 100%)}
+.portrait figure.on{opacity:1}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter: saturate(.88);transform:scale(1.06);transition:transform 5s var(--slow)}
+.portrait figure.on img{transform:scale(1)}
+.names{list-style:none}
+.ex{display:grid;grid-template-columns:52px 1fr;padding:36px 0;border-top:1px solid rgba(63,52,45,.12);opacity:.38;transition:opacity 1s ease}
+.ex:last-child{border-bottom:1px solid rgba(63,52,45,.12)}
+.ex.on{opacity:1}
+.ex .n{font-size:11px;letter-spacing:.2em;color:var(--rust);padding-top:14px}
+.ex h3{font-family:var(--serif);font-weight:300;font-size:clamp(28px,3vw,42px);line-height:1.1;letter-spacing:-.01em}
+.ex .role a{border-bottom:1px solid rgba(98,112,83,.35)}.ex .role a:hover{color:var(--rust)}
+.ex .role{display:block;font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--green);margin:10px 0 14px}
+.ex p{color:var(--muted);max-width:50ch}
+.cred{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.cred li{font-size:12.5px;padding:6px 14px;border:1px solid rgba(63,52,45,.16);border-radius:99px}
+.ex .m{display:none}
+.team-note{margin-top:44px;padding-left:52px;color:var(--muted);max-width:60ch}
+
+/* ── 7 · questions, opening softly one at a time ── */
+.faq{padding:clamp(90px,12vw,150px) 0 clamp(150px,18vw,230px)}
+.faq .grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(40px,7vw,110px);align-items:start}
+.faq .side{position:sticky;top:18vh}
+.faq h2{font-size:clamp(36px,4.6vw,62px);margin:20px 0 22px;max-width:11ch}
+.faq h2 em{color:var(--green)}
+.faq .side p{color:var(--muted);max-width:32ch}
+.faq .side a,.q .a p a{border-bottom:1px solid var(--rust)}
+.q{border-top:1px solid rgba(63,52,45,.14)}
+.q:last-child{border-bottom:1px solid rgba(63,52,45,.14)}
+.q button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;cursor:pointer;font-family:var(--serif);font-weight:300;font-size:clamp(20px,1.9vw,26px);line-height:1.3}
+.q button:focus-visible{outline:1px solid var(--rust);outline-offset:6px}
+.q i{flex:none;position:relative;width:14px;height:14px;transition:transform .9s var(--ease)}
+.q i::before,.q i::after{content:"";position:absolute;background:var(--rust);border-radius:1px;transition:transform .8s var(--ease)}
+.q i::before{left:0;right:0;top:6px;height:2px}.q i::after{top:0;bottom:0;left:6px;width:2px}
+.q.open i{transform:rotate(180deg)}.q.open i::after{transform:scaleY(0)}
+.q .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .9s var(--ease)}
+.q.open .a{grid-template-rows:1fr}
+.q .a>div{overflow:hidden}
+.q .a p{color:var(--muted);max-width:58ch;padding:0 44px 28px 0;opacity:0;transform:translateY(-6px);transition:opacity .6s ease,transform .9s var(--ease)}
+.q.open .a p{opacity:1;transform:none;transition-delay:.15s}
+/* as the wall turns to dusk, the words on it turn to cream with it */
+.faq,.faq .eyebrow,.faq .side p,.q .a p,.faq h2 em{transition:color 1.2s ease}
+body.dark .faq{color:var(--cream)}
+body.dark .faq .eyebrow,body.dark .faq .side p,body.dark .q .a p{color:rgba(254,253,245,.7)}
+body.dark .faq h2 em{color:#E7B99C}
+body.dark .q{border-color:rgba(254,253,245,.16)}
+
+/* ── 7 · membership and the end of the page, on deep green ── */
+.join{color:var(--cream);padding:clamp(150px,20vw,240px) 0 clamp(90px,12vw,140px)}
+.join .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:80px;align-items:end}
+.join .eyebrow{color:rgba(254,253,245,.6)}
+.join h2{font-size:clamp(40px,5.8vw,86px);margin:24px 0 24px;max-width:13ch}
+.join h2 em{color:#E7B99C}
+.join p{color:rgba(254,253,245,.72);max-width:44ch}
+form{display:grid;gap:24px}
+form label{display:grid;gap:8px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(254,253,245,.55)}
+form input,form select{background:none;border:0;border-bottom:1px solid rgba(254,253,245,.28);padding:10px 0;font-size:17px;outline:none;border-radius:0;transition:border-color .5s}
+form input::placeholder{color:rgba(254,253,245,.35)}
+form input:focus,form select:focus{border-color:#E7B99C}
+form select option{color:#222}
+form .btn{background:var(--cream);color:var(--green);justify-self:start;margin-top:8px;border:0;cursor:pointer}
+form .btn:hover{background:#E7B99C}
+.foot{color:rgba(254,253,245,.62);font-size:14px;padding:30px 0 40px;position:relative;overflow:hidden}
+.foot .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 1fr;gap:30px;padding-top:60px;border-top:1px solid rgba(254,253,245,.12)}
+.foot h4{font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--cream);margin-bottom:12px}
+.foot .big{width:100%;margin:90px 0 30px;opacity:.09}
+.foot .demo{display:flex;gap:12px 24px;flex-wrap:wrap;font-size:13px}
+.foot .demo a{color:#E7B99C;border-bottom:1px solid currentColor}
+
+@media(max-width:900px){
+  .top nav{display:none}.top .in{height:72px}
+  .melt{position:relative;display:block;order:2;width:auto;height:46vh;margin-top:-10px;
+    -webkit-mask-image:linear-gradient(0deg,transparent 0%,#000 30%,#000 75%,transparent 100%);mask-image:linear-gradient(0deg,transparent 0%,#000 30%,#000 75%,transparent 100%);-webkit-mask-composite:source-over;mask-composite:add}
+  .hero{flex-direction:column;align-items:stretch}
+  .hero .copy{order:1;padding-top:118px;padding-bottom:0}
+  .hero h1{margin:18px 0 20px}
+  .hero .sub{margin-bottom:28px}
+  .note{left:22px;bottom:6%}
+  .cue{display:none}
+  .wall img{width:150%;right:-50%}.wall img.soft{display:none}
+  .care .pics{width:100%;height:52%;
+    -webkit-mask-image:linear-gradient(0deg,transparent 0%,#000 30%,#000 80%,transparent 100%);mask-image:linear-gradient(0deg,transparent 0%,#000 30%,#000 80%,transparent 100%)}
+  .care .pics figure{-webkit-mask-image:none;mask-image:none}
+  .care .text{justify-content:flex-end;padding-bottom:6vh}
+  .care h2{margin:14px 0 20px;font-size:30px}
+  .care li{padding:5px 0}
+  .care li b{font-size:20px}
+  .care li.on span{max-height:70px}
+  .steps svg{left:7px}
+  .step{grid-template-columns:1fr;gap:0;padding:26px 0 26px 44px}
+  .step .t,.step:nth-child(odd) .t{grid-column:1;text-align:left}
+  .step .node{left:7px}
+  .studio,.studio.flip{grid-template-columns:1fr;min-height:0;padding-bottom:30px}
+  .studio .ph,.studio.flip .ph{order:0;height:58vh;
+    -webkit-mask-image:linear-gradient(0deg,transparent 0%,#000 28%,#000 80%,transparent 100%);mask-image:linear-gradient(0deg,transparent 0%,#000 28%,#000 80%,transparent 100%);-webkit-mask-composite:source-over;mask-composite:add}
+  .studio .tx,.studio.flip .tx{justify-self:stretch;padding:0 22px 30px;margin-top:-60px}
+  .studio .num{font-size:64px;margin-bottom:10px}
+  .founder,.ratio{grid-template-columns:1fr;gap:30px}
+  .founder figure{width:240px;justify-self:start}
+  .mission ol{grid-template-columns:1fr;gap:34px}
+  .ratio .after{grid-column:1}
+  .split{grid-template-columns:1fr 1fr}
+  .art li{font-size:24px}
+  .experts .head{flex-direction:column;align-items:flex-start}
+  .roster{grid-template-columns:1fr}
+  .portrait{display:none}
+  .ex{grid-template-columns:1fr;opacity:1;padding:30px 0}
+  .ex .n{display:none}
+  .ex .m{display:block;width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:50% 25%;margin-bottom:16px;filter: saturate(.88)}
+  .team-note{padding-left:0}
+  .faq .grid{grid-template-columns:1fr;gap:40px}
+  .faq .side{position:static}
+  .join .grid{grid-template-columns:1fr;gap:50px}
+  .foot .cols{grid-template-columns:1fr 1fr}
+}
+/* ── clearer and greener: framed photos, crisp text, the shadows behind the words, more brand green ── */
+:root{--gut:clamp(22px,4vw,44px)}
+main{z-index:1}
+.wall{z-index:0}
+.wall img{opacity:.24}.wall img.soft{opacity:.08}
+.top .cta{background:var(--green);border-color:var(--green);color:var(--cream);transition:background .5s,color .5s,border-color .5s}
+.top .cta:hover{background:var(--sage);border-color:var(--sage)}
+body.dark .top .cta,.top.on-dark .cta{background:var(--cream);border-color:var(--cream);color:var(--green)}
+.top.on-dark{color:var(--cream)}.top.on-dark .logo.l{display:none}.top.on-dark .logo.d{display:block}
+.care .pics{right:var(--gut);top:15vh;bottom:15vh;width:min(46%,620px);border-radius:28px;overflow:hidden;box-shadow:0 40px 80px rgba(27,71,61,.12)}
+.care .pics figure{-webkit-mask-image:none;mask-image:none}
+.care .rail{background:var(--green)}
+.care li.on::before{background:var(--green);border-color:var(--green)}
+.studio .ph,.studio.flip .ph{-webkit-mask-image:none;mask-image:none;border-radius:28px;height:clamp(460px,74vh,740px);box-shadow:0 40px 80px rgba(27,71,61,.1)}
+.studio .ph{margin-left:var(--gut)}
+.studio.flip .ph{margin-right:var(--gut)}
+.studio .tx{padding-left:clamp(36px,5vw,80px)}
+.studio.flip .tx{padding-right:clamp(36px,5vw,80px)}
+.studio .num{color:rgba(27,71,61,.13)}
+.offer li::before{background:linear-gradient(var(--green),var(--green)) center/100% 2px no-repeat,linear-gradient(var(--green),var(--green)) center/2px 100% no-repeat}
+.visit{color:var(--green);border-color:rgba(27,71,61,.4)}
+.pause .img{-webkit-mask-image:none;mask-image:none}
+.pause .img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,71,61,.52),rgba(27,71,61,.66))}
+.pause blockquote{text-shadow:none}
+.founder figure{-webkit-mask-image:none;mask-image:none;aspect-ratio:4/5;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px rgba(27,71,61,.12)}
+.mission li::before{background:var(--green)}
+.mission small{color:var(--green)}
+.way{background:var(--green);color:var(--cream);border-radius:36px;margin:0 clamp(10px,2vw,24px)}
+.way .eyebrow{color:rgba(254,253,245,.65)}
+.way h2 em{color:#E7B99C}
+.steps svg .base{stroke:rgba(254,253,245,.18)}
+.steps svg line{stroke:#E7B99C}
+.step small{color:#E7B99C}
+.step p{color:rgba(254,253,245,.74)}
+.step .node{background:var(--green)}
+.step .node::before,.step .node::after{background:#E7B99C}
+.portrait{border-radius:24px;overflow:hidden;box-shadow:0 30px 60px rgba(27,71,61,.14)}
+.portrait figure{-webkit-mask-image:none;mask-image:none}
+.cred li{border-color:rgba(27,71,61,.18);background:rgba(27,71,61,.06);color:var(--green)}
+.ex .n{color:var(--green)}
+.care li b{color:rgba(63,52,45,.45)}
+.care li.on b{color:var(--ink)}
+.meta small{color:var(--green)}
+.ex{opacity:.55}
+.ex.on{opacity:1}
+@media(max-width:900px){
+  .care .pics{left:22px;right:22px;top:84px;bottom:auto;width:auto;height:40vh;-webkit-mask-image:none;mask-image:none}
+  .studio .ph,.studio.flip .ph{margin:0 22px;height:52vh}
+  .studio .tx,.studio.flip .tx{margin-top:26px;padding:0 22px 30px}
+  .way{border-radius:24px;margin:0 10px}
+  .founder figure{width:220px}
+  .ex .m{border-radius:16px}
+}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.wall img{animation:none}}
+</style>
+</head>
+<body class="pre">
+
+<div class="veil" aria-hidden="true"></div>
+<header class="top" id="top">
+  <div class="in">
+    <a href="#hero"><img class="logo l" src="../assets/brand/logo_light.png" alt="Fitplus"><img class="logo d" src="../assets/brand/logo_dark.png" alt=""></a>
+    <nav><a href="#purpose">Why Fitplus</a><a href="#studios">Studios</a><a href="#way">How it works</a><a href="#experts">Team</a><a href="#faq">FAQ</a><a href="#join">Membership</a></nav>
+    <a class="cta" href="#join">Enquire</a>
+  </div>
+</header>
+
+<div class="wall" id="wall" aria-hidden="true"><div class="lean" id="lean"><img class="soft" src="../assets/light/shadow.webp" alt=""><img src="../assets/light/shadow.webp" alt=""></div></div>
+
+<main>
+  <section class="hero" id="hero" data-tone="#F6F2EA">
+    <div class="glow"></div>
+    <div class="melt" id="melt"><img src="../assets/home/hero.jpg" style="object-position:45% 50%" alt="Hands holding a singing bowl in soft morning light"></div>
+    <div class="copy" id="heroCopy"><div>
+      <span class="eyebrow fade" style="transition-delay:.1s">A private wellness club · by Hawaii</span>
+      <h1 class="serif lines"><span><i style="transition-delay:.25s">Slow light,</i></span><span><i style="transition-delay:.45s"><em>gentle care.</em></i></span></h1>
+      <p class="sub fade" style="transition-delay:.9s">Fitness, skin, physio, grooming, food and mind. One calm, sunlit place where every specialist knows you by name.</p>
+      <div class="links fade" style="transition-delay:1.2s"><a class="btn" href="#join">Request an invitation <i></i></a><a class="more" href="#care">Explore the club</a></div>
+    </div></div>
+    <div class="note fade" style="transition-delay:2s"><b>Take your time.</b>Nobody rushes here.</div>
+    <span class="cue"></span>
+  </section>
+
+  <section class="statement" data-tone="#F3EEE5">
+    <div class="wrap">
+      <span class="mark rv"></span>
+      <p id="statement">Your coach, your skin doctor, your physio and your nutritionist, under one roof and <em>talking to each other</em>, so you never have to hold it all together alone.</p>
+    </div>
+  </section>
+
+  <section class="purpose" id="purpose" data-tone="#F1EDE3">
+    <div class="wrap">
+      <div class="founder">
+        <figure class="rv"><img src="../assets/team/muhammed-ali.jpg" alt="Muhammed Ali P, founder of Fitplus" loading="lazy"></figure>
+        <div>
+          <span class="eyebrow rv">Why Fitplus</span>
+          <blockquote class="rv d1">“Happiness isn’t something anyone can hand us. It begins <em>within</em>, and grows through inner peace, self-acceptance and a hopeful mind.”</blockquote>
+          <cite class="rv d2"><span><b>Muhammed Ali P</b> · CMD, Hawaii Group International</span></cite>
+        </div>
+      </div>
+
+      <div class="vision">
+        <span class="eyebrow rv">Our vision</span>
+        <h2 class="serif rv d1">Wellness made <em>simple,</em> and within everyone’s reach.</h2>
+        <p class="rv d2">We want to help people live healthier, happier lives by bringing smart technology and complete, joined-up care together in one calm place.</p>
+      </div>
+
+      <div class="mission">
+        <span class="eyebrow rv">Our mission</span>
+        <ol>
+          <li class="rv"><small>01</small><h3>Knowledge you can trust</h3><p>Clear, honest guidance from qualified people, so you always understand what your body needs, and why.</p></li>
+          <li class="rv d1"><small>02</small><h3>Habits that last</h3><p>Small, steady routines in movement, food, rest and care that fit your real life and stay with you.</p></li>
+          <li class="rv d2"><small>03</small><h3>Growth that’s yours</h3><p>We guide and support; the change is yours. Our work is to help you become stronger, calmer and surer of yourself.</p></li>
+        </ol>
+      </div>
+
+      <div class="ratio rv" id="ratio">
+        <div><span class="eyebrow">Our philosophy</span><h2 class="serif">The 80/20 <em>of wellness.</em></h2></div>
+        <div>
+          <div class="bar"><i></i><i></i></div>
+          <div class="split">
+            <div><b>80%</b><small>Within you</small><p>Your thoughts, knowledge, understanding, mindset and daily practice.</p></div>
+            <div><b>20%</b><small>Around you</small><p>Fitness, nutrition, good food, recovery and personal care.</p></div>
+          </div>
+        </div>
+        <p class="after">We look after the twenty with everything we have, and help you grow the eighty.</p>
+      </div>
+
+      <div class="art">
+        <span class="eyebrow rv">The art of living well</span>
+        <ul><li class="rv">Awareness</li><li class="rv d1">Knowledge</li><li class="rv d2">Willpower</li><li class="rv d3">Effort</li><li class="rv d4">Responsibility</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="care" id="care" data-tone="#EFEBE1">
+    <div class="stage">
+      <div class="pics" id="pics">
+        <figure class="on"><img src="../assets/home/fitness.jpg" alt="" style="object-position:50% 75%"></figure>
+        <figure><img src="../assets/home/skin.jpg" alt="" loading="lazy"></figure>
+        <figure><img src="../assets/home/physio.jpg" alt="" loading="lazy"></figure>
+        <figure><img src="../assets/home/styling.jpg" alt="" loading="lazy"></figure>
+        <figure><img src="../assets/home/cafe.jpg" alt="" loading="lazy"></figure>
+        <figure><img src="../assets/home/mind.jpg" alt="" loading="lazy"></figure>
+      </div>
+      <div class="text">
+        <span class="eyebrow">Six kinds of care</span>
+        <h2 class="serif">Everything you need, <em>gently connected.</em></h2>
+        <ol id="list"><i class="rail" id="rail"></i>
+          <li class="on"><b>Fitness &amp; Recovery</b><span>EMS training, an aerobic studio, and red light, sauna and ice bath to recover.</span></li>
+          <li><b>Skin Clinic</b><span>Doctor-led skin treatments, body toning and trusted skincare.</span></li>
+          <li><b>Physio &amp; Rehab</b><span>Physiotherapy, rehabilitation and wellness massage.</span></li>
+          <li><b>Salon &amp; Grooming</b><span>Hair, beard and grooming care, by appointment.</span></li>
+          <li><b>Resto-Cafe</b><span>High-protein meals, half-cooked food to take home, and supplements.</span></li>
+          <li><b>Mind &amp; Counselling</b><span>Private, unhurried counselling for stress, sleep and everyday life.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="studios" id="studios">
+    <div class="studios-intro" data-tone="#F0ECE3">
+      <div class="wrap">
+        <span class="eyebrow rv">Inside the studios</span>
+        <h2 class="serif rv d1">Six rooms, <em>each with its own pace.</em></h2>
+        <p class="rv d2">Every studio has its own specialist and its own quiet routine, and every one of them works from the same plan for you. Step inside any of them to see it properly.</p>
+      </div>
+    </div>
+
+    <article class="studio" id="s-fitness" data-tone="#F2EDE4">
+      <div class="ph"><img src="../assets/studios/fitness.jpg" alt="A member stretching on a mat in a bright wooden studio" loading="lazy" style="object-position:40% 50%"></div>
+      <div class="tx">
+        <span class="num rv">01</span>
+        <span class="eyebrow rv">Hawaii Fit Plus</span>
+        <h3 class="rv d1">Train smarter, <em>recover deeper.</em></h3>
+        <p class="lede rv d1">Short, guided EMS sessions work your whole body with a coach beside you, and a few steps away a recovery suite with red light, sauna and ice bath helps your body rebuild. Your coach sees what your physio and nutritionist have planned, so it is all one plan.</p>
+        <ul class="offer short rv d2"><li><b>EMS training</b></li><li><b>Aerobic studio</b></li><li><b>Red light, sauna &amp; ice bath</b></li></ul>
+        <div class="meta rv d3"><div><small>Led by</small><b><a href="#experts">Sharaf Mishal</a></b></div></div>
+        <a class="visit rv d3" href="../studios/fitness.html">Step inside <i></i></a>
+      </div>
+    </article>
+
+    <article class="studio flip" id="s-skin" data-tone="#F3ECE5">
+      <div class="ph"><img src="../assets/studios/skin.jpg" alt="A calm facial treatment" loading="lazy" style="object-position:30% 50%"></div>
+      <div class="tx">
+        <span class="num rv">02</span>
+        <span class="eyebrow rv">Hawaii Skin Clinic</span>
+        <h3 class="rv d1">Skin care, <em>with a doctor’s eye.</em></h3>
+        <p class="lede rv d1">Every plan begins with a doctor’s consultation, not a price list. Treatments, body toning and a short home routine follow, and because the clinic shares a building with the kitchen and the counselling room, your skin plan takes the rest of your life into account.</p>
+        <ul class="offer short rv d2"><li><b>Skin treatments</b></li><li><b>Body toning</b></li><li><b>Doctor-approved skincare</b></li></ul>
+        <div class="meta rv d3"><div><small>Led by</small><b><a href="#experts">Dr Salmanul Faris</a></b></div></div>
+        <a class="visit rv d3" href="../studios/skin.html">Step inside <i></i></a>
+      </div>
+    </article>
+
+    <article class="studio" id="s-physio" data-tone="#EDEDE3">
+      <div class="ph"><img src="../assets/studios/physio.jpg" alt="A therapeutic massage in a warm room" loading="lazy" style="object-position:40% 50%"></div>
+      <div class="tx">
+        <span class="num rv">03</span>
+        <span class="eyebrow rv">Hawaii Physio &amp; Rehab</span>
+        <h3 class="rv d1">Moving freely, <em>without the ache.</em></h3>
+        <p class="lede rv d1">We take time to find the cause of pain, not just the place it shows up. And your physio and coach share one plan, so the exercises that heal you carry straight onto the training floor.</p>
+        <ul class="offer short rv d2"><li><b>Physiotherapy</b></li><li><b>Post-surgery rehab</b></li><li><b>Wellness massage</b></li></ul>
+        <div class="meta rv d3"><div><small>Led by</small><b><a href="#experts">Dr Mashood</a></b></div></div>
+        <a class="visit rv d3" href="../studios/physio.html">Step inside <i></i></a>
+      </div>
+    </article>
+
+    <article class="studio flip" id="s-grooming" data-tone="#F1EBE3">
+      <div class="ph"><img src="../assets/home/styling.jpg" alt="A calm salon chair by a window" loading="lazy" style="object-position:50% 45%"></div>
+      <div class="tx">
+        <span class="num rv">04</span>
+        <span class="eyebrow rv">Fitplus Salon</span>
+        <h3 class="rv d1">Looking like yourself, <em>only more so.</em></h3>
+        <p class="lede rv d1">A calm, private salon booked by appointment, so there is no waiting and no rush. Products used on your hair, scalp and skin are chosen with our skin clinic, so nothing undoes the care you get next door.</p>
+        <ul class="offer short rv d2"><li><b>Haircuts &amp; beard care</b></li><li><b>Hair &amp; scalp treatments</b></li><li><b>Occasion grooming</b></li></ul>
+        <div class="meta rv d3"><div><small>Led by</small><b><a href="#experts">Sajeer</a></b></div></div>
+        <a class="visit rv d3" href="../studios/grooming.html">Step inside <i></i></a>
+      </div>
+    </article>
+
+    <article class="studio" id="s-cafe" data-tone="#EEEBDF">
+      <div class="ph"><img src="../assets/studios/cafe.jpg" alt="A colourful bowl of vegetables, chickpeas and greens" loading="lazy" style="object-position:50% 50%"></div>
+      <div class="tx">
+        <span class="num rv">05</span>
+        <span class="eyebrow rv">Hawaii Resto-Cafe</span>
+        <h3 class="rv d1">Food that fits <em>your plan and your day.</em></h3>
+        <p class="lede rv d1">High-protein, good-fat meals cooked fresh, half-cooked dishes to finish at home, clean raw ingredients and trusted supplements. Our nutritionist works with the kitchen and your coach, so what you order matches your plan.</p>
+        <ul class="offer short rv d2"><li><b>Fresh high-protein meals</b></li><li><b>Half-cooked food to take home</b></li><li><b>Raw ingredients &amp; supplements</b></li></ul>
+        <div class="meta rv d3"><div><small>Led by</small><b><a href="#experts">Shameer P</a></b></div></div>
+        <a class="visit rv d3" href="../studios/cafe.html">Step inside <i></i></a>
+      </div>
+    </article>
+
+    <article class="studio flip" id="s-mind" data-tone="#EAECE3">
+      <div class="ph"><img src="../assets/studios/mind.jpg" alt="A woman meditating on a mat beside plants" loading="lazy" style="object-position:62% 50%"></div>
+      <div class="tx">
+        <span class="num rv">06</span>
+        <span class="eyebrow rv">Fitplus Counselling</span>
+        <h3 class="rv d1">A quiet room <em>for a busy mind.</em></h3>
+        <p class="lede rv d1">We believe 80% of wellness happens on the inside, so counselling sits at the centre of Fitplus, not at the edge. Private, unhurried sessions for stress, sleep and everyday life, and what you share stays in the room.</p>
+        <ul class="offer short rv d2"><li><b>One-to-one counselling</b></li><li><b>Stress &amp; sleep</b></li><li><b>Habit coaching</b></li></ul>
+        <div class="meta rv d3"><div><small>Led by</small><b><a href="#experts">Shifa Gafoor</a></b></div></div>
+        <a class="visit rv d3" href="../studios/mind.html">Step inside <i></i></a>
+      </div>
+    </article>
+  </section>
+
+  <section class="way" id="way" data-tone="#ECEDE4" data-dark>
+    <div class="wrap">
+      <div class="head"><span class="eyebrow rv">How it works</span><h2 class="serif rv d1">One plan. Six specialists.<br><em>One of you.</em></h2></div>
+      <div class="steps" id="steps">
+        <svg preserveAspectRatio="none" aria-hidden="true"><line class="base" x1="1" y1="0" x2="1" y2="100%"/><line id="wayLine" x1="1" y1="0" x2="1" y2="100%"/></svg>
+        <div class="step rv"><span class="node"></span><div class="t"><small>First</small><h3>A long, slow conversation</h3><p>Your first visit is an hour with the team: how you sleep, move, eat, feel and what you want to change.</p></div></div>
+        <div class="step rv"><span class="node"></span><div class="t"><small>Then</small><h3>One plan, agreed together</h3><p>Your specialists sit down together and write a single plan, so your training, skin, food and recovery all pull the same way.</p></div></div>
+        <div class="step rv"><span class="node"></span><div class="t"><small>Every week</small><h3>Living it, gently</h3><p>Sessions, meals and check-ins fit around your life. The plan changes as you do, and you always know who to ask.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pause" data-tone="#E7EAE0" data-dark>
+    <div class="img"><img id="pauseImg" src="../assets/home/pause.jpg" alt="" loading="lazy"></div>
+    <div><blockquote class="rv">Balance is a practice, not a destination.</blockquote><small class="rv d1">Fitplus · Thriving Life</small></div>
+  </section>
+
+  <section class="experts" id="experts" data-tone="#E3E9DC">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="eyebrow rv">Our team</span><h2 class="serif rv d1">People who <em>remember</em> you.</h2></div>
+        <p class="rv d2">One specialist leads each kind of care. You will know them by name, and they will know your story.</p>
+      </div>
+      <div class="roster">
+        <div class="portrait" id="portrait" aria-hidden="true">
+          <figure class="on"><img src="../assets/team/sharaf-mishal.jpg" alt=""></figure>
+          <figure><img src="../assets/team/salmanul-faris.jpg" alt="" loading="lazy"></figure>
+          <figure><img src="../assets/team/mashood.jpg" alt="" loading="lazy"></figure>
+          <figure><img src="../assets/team/sajeer.jpg" alt="" loading="lazy"></figure>
+          <figure><img src="../assets/team/shameer.jpg" alt="" loading="lazy"></figure>
+          <figure><img src="../assets/team/shifa-gafoor.jpg" alt="" loading="lazy"></figure>
+        </div>
+        <ol class="names" id="names">
+          <li class="ex on"><span class="n">01</span><div><img class="m" src="../assets/team/sharaf-mishal.jpg" alt="" loading="lazy"><h3>Sharaf Mishal</h3><span class="role">Head of Fitness · <a href="../studios/fitness.html">Fitness &amp; Recovery</a></span>
+            <p>Sharaf leads the training floor and the recovery suite. He builds every programme around one idea: the best plan is the one you can still follow on a busy week.</p>
+            <ul class="cred"><li>EMS training</li><li>Aerobic studio</li><li>Recovery suite</li></ul></div></li>
+          <li class="ex"><span class="n">02</span><div><img class="m" src="../assets/team/salmanul-faris.jpg" alt="" loading="lazy"><h3>Dr Salmanul Faris</h3><span class="role">Wellness &amp; Aesthetic Clinic · <a href="../studios/skin.html">Skin Clinic</a></span>
+            <p>Dr Salmanul leads skin and aesthetic care, and oversees every member’s skin plan, from the first consultation to the routine you follow at home.</p>
+            <ul class="cred"><li>Skin treatments</li><li>Body toning</li><li>Aesthetic care</li></ul></div></li>
+          <li class="ex"><span class="n">03</span><div><img class="m" src="../assets/team/mashood.jpg" alt="" loading="lazy"><h3>Dr Mashood</h3><span class="role">Physiotherapist · <a href="../studios/physio.html">Physio &amp; Rehab</a></span>
+            <p>Dr Mashood looks at how you move as a whole, not just at the place that hurts, and works with the fitness team on every return-to-training plan.</p>
+            <ul class="cred"><li>Physiotherapy</li><li>Rehabilitation</li><li>Wellness massage</li></ul></div></li>
+          <li class="ex"><span class="n">04</span><div><img class="m" src="../assets/team/sajeer.jpg" alt="" loading="lazy"><h3>Sajeer</h3><span class="role">Salon &amp; Personal Grooming · <a href="../studios/grooming.html">Salon &amp; Grooming</a></span>
+            <p>Sajeer leads the salon and grooming team, and is the steady hand behind every cut, shave and occasion look.</p>
+            <ul class="cred"><li>Haircuts &amp; styling</li><li>Beard care</li><li>Occasion grooming</li></ul></div></li>
+          <li class="ex"><span class="n">05</span><div><img class="m" src="../assets/team/shameer.jpg" alt="" loading="lazy"><h3>Shameer P</h3><span class="role"><a href="../studios/cafe.html">Resto-Cafe</a></span>
+            <p>Shameer runs the resto-cafe and its kitchen, turning each member’s nutrition plan into food worth looking forward to.</p>
+            <ul class="cred"><li>High-protein menu</li><li>Half-cooked meals</li><li>Kitchen</li></ul></div></li>
+          <li class="ex"><span class="n">06</span><div><img class="m" src="../assets/team/shifa-gafoor.jpg" alt="" loading="lazy"><h3>Shifa Gafoor</h3><span class="role">Nutrition &amp; Counselling · <a href="../studios/mind.html">Mind &amp; Counselling</a></span>
+            <p>Shifa leads nutrition and counselling, two parts of wellness that turn out to be closer than most people expect. What you share with her stays with her.</p>
+            <ul class="cred"><li>Nutrition plans</li><li>Counselling</li><li>Habit coaching</li></ul></div></li>
+        </ol>
+      </div>
+      <p class="team-note rv">Behind them: Noor Fathima, Head of Operations, and a small team of coaches, therapists, stylists, cooks and advisers, all working from the same plan for you.</p>
+    </div>
+  </section>
+
+  <section class="faq" id="faq" data-tone="#DCE3D4">
+    <div class="wrap grid">
+      <div class="side">
+        <span class="eyebrow rv">Questions</span>
+        <h2 class="serif rv d1">Asked often, <em>answered gently.</em></h2>
+        <p class="rv d2">Anything we haven’t covered? Ask us during your private visit, or <a href="#join">leave your number</a> and we’ll call.</p>
+      </div>
+      <div class="qs rv d1" id="qs">
+        <div class="q"><button aria-expanded="false"><span>What is EMS training?</span><i></i></button><div class="a"><div><p>EMS stands for electrical muscle stimulation. You wear a light suit that sends gentle pulses to your muscles while you move, so a short session guided by a coach works your whole body deeply. <a href="../studios/fitness.html">More in the Fitness studio</a>.</p></div></div></div>
+        <div class="q"><button aria-expanded="false"><span>Who is Fitplus for?</span><i></i></button><div class="a"><div><p>Anyone who wants to look after themselves properly, without running between a gym, a clinic and a salon. Most members are busy people who would rather have one team that knows them than six separate appointments.</p></div></div></div>
+        <div class="q"><button aria-expanded="false"><span>How does membership work?</span><i></i></button><div class="a"><div><p>Fitplus is an annual membership with a limited number of places. It starts with a private visit, where you meet the team and see the club. Fees and what is included are shared during that visit.</p></div></div></div>
+        <div class="q"><button aria-expanded="false"><span>Can I join for just one studio?</span><i></i></button><div class="a"><div><p>You can start with the studios you need most. Your membership covers the whole club, so when you are ready for more, your plan simply grows to include it.</p></div></div></div>
+        <div class="q"><button aria-expanded="false"><span>Do I need to be fit to start?</span><i></i></button><div class="a"><div><p>Not at all. Every plan starts from where you are today, whether that is recovering from an injury, returning after a long break, or training for something big.</p></div></div></div>
+        <div class="q"><button aria-expanded="false"><span>What happens on my first visit?</span><i></i></button><div class="a"><div><p>An unhurried hour with the team. We talk about how you sleep, move, eat and feel, take a few simple measurements, and agree on what you would like to change. Your written plan follows within a week.</p></div></div></div>
+        <div class="q"><button aria-expanded="false"><span>Are the specialists qualified clinicians?</span><i></i></button><div class="a"><div><p>Yes. The skin clinic is doctor-led, physiotherapy is led by a qualified physiotherapist, and nutrition and counselling by trained specialists. Coaches and stylists are experienced in their fields, and you can meet every one of them on your first visit.</p></div></div></div>
+        <div class="q"><button aria-expanded="false"><span>Is my information kept private?</span><i></i></button><div class="a"><div><p>Your specialists share one plan so your care joins up, but only what is needed for it. Counselling sessions stay strictly confidential and are shared only if you choose.</p></div></div></div>
+        <div class="q"><button aria-expanded="false"><span>Can I bring a guest or family member?</span><i></i></button><div class="a"><div><p>Members can bring guests to the cafe and to selected sessions. Family and couple memberships are also available, so you can share the club with the people closest to you.</p></div></div></div>
+        <div class="q"><button aria-expanded="false"><span>Can I pause my membership?</span><i></i></button><div class="a"><div><p>Yes. Membership can be paused for travel, illness or pregnancy, and picks up again where you left off.</p></div></div></div>
+        <div class="q"><button aria-expanded="false"><span>When is the club open?</span><i></i></button><div class="a"><div><p>Opening hours for the club and the cafe go here. Sessions are booked in advance so the club always stays quiet.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="join" id="join" data-tone="#1F4A40">
+    <div class="wrap grid">
+      <div>
+        <span class="eyebrow rv">Membership</span>
+        <h2 class="serif rv d1">By membership only, and <em>deliberately few.</em></h2>
+        <p class="rv d2">Fitplus is an annual subscription with a limited number of places, so the club stays quiet and your specialists stay available. Leave your details and we'll call to arrange a private visit.</p>
+      </div>
+      <form class="rv d2" onsubmit="event.preventDefault();this.querySelector('button').firstChild.textContent='Thank you — this is a demo '">
+        <label>Your name<input type="text" placeholder="Full name"></label>
+        <label>Phone<input type="tel" placeholder="Mobile number"></label>
+        <label>Most interested in<select><option>Everything</option><option>Fitness &amp; Recovery</option><option>Skin Clinic</option><option>Physio &amp; Rehab</option><option>Salon &amp; Grooming</option><option>Resto-Cafe</option><option>Mind &amp; Counselling</option></select></label>
+        <button class="btn">Request an invitation <i></i></button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="foot" data-tone="#173C34">
+    <div class="wrap">
+      <div class="cols">
+        <div><h4>Fitplus</h4><p>Thriving Life.<br>A wellness destination by Hawaii.</p></div>
+        <div><h4>Studios</h4><p><a href="../studios/fitness.html">Fitness &amp; Recovery</a><br><a href="../studios/skin.html">Skin Clinic</a><br><a href="../studios/physio.html">Physio &amp; Rehab</a><br><a href="../studios/grooming.html">Salon &amp; Grooming</a><br><a href="../studios/cafe.html">Resto-Cafe</a><br><a href="../studios/mind.html">Mind &amp; Counselling</a></p></div>
+        <div><h4>Explore</h4><p><a href="#purpose">Why Fitplus</a><br><a href="#experts">Our team</a><br><a href="#faq">Questions</a></p></div>
+        <div><h4>Visit</h4><p>Club address goes here<br>City, State PIN<br>Opening hours go here</p></div>
+        <div><h4>Talk to us</h4><p>Phone goes here<br>hello@example.com</p></div>
+      </div>
+      <img class="big" src="../assets/brand/logo_dark.png" alt="">
+      <div class="demo"><a id="rFull" href="?intro=full">Replay first visit</a><a id="rShort" href="?intro=short">Replay return visit</a><a href="../">All options</a></div>
+    </div>
+  </footer>
+</main>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../shared/intro.js"></script>
+<script>
+(function(){
+  var body=document.body, top=document.getElementById('top');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* smooth, slightly slowed scrolling */
+  var lenis=null;
+  if(window.Lenis&&!reduce){
+    lenis=new Lenis({lerp:.07,wheelMultiplier:.85,smoothWheel:true});
+    (function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(performance.now());
+    lenis.stop();
+    window.fitplusLenis=lenis;
+  }
+  /* links to the studio pages: the wall fades over before leaving */
+  document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||(a.getAttribute('href')||'').charAt(0)==='#'||a.target||e.metaKey||e.ctrlKey||e.shiftKey||a.origin!==location.origin||a.pathname===location.pathname)return;
+    e.preventDefault();body.classList.add('leaving');setTimeout(function(){location.href=a.href},560)});
+  addEventListener('pageshow',function(e){if(e.persisted) body.classList.remove('leaving')});
+  document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();
+    var t=document.querySelector(a.getAttribute('href'));if(!t)return;
+    if(lenis) lenis.scrollTo(t,{duration:2.2}); else t.scrollIntoView({behavior:'smooth'})});
+  document.addEventListener('fitplus:open',function(){body.classList.remove('pre');body.classList.add('go')});
+  document.addEventListener('fitplus:done',function(){if(lenis)lenis.start()});
+
+  /* reveal on scroll */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.18,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+  /* statement words light up as you read down */
+  var st=document.getElementById('statement');
+  st.innerHTML=st.innerHTML.replace(/(<em>)|(<\/em>)|([^\s<]+)/g,function(m,a,b,w){return a||b||'<span class="w">'+w+'</span>'});
+  var words=[].slice.call(st.querySelectorAll('.w'));
+
+  /* colour of the wall, blended between sections */
+  var secs=[].slice.call(document.querySelectorAll('[data-tone]')).map(function(el){return {el:el,c:hex(el.dataset.tone)}});
+  function hex(h){h=h.replace('#','');return [0,2,4].map(function(i){return parseInt(h.substr(i,2),16)})}
+  function mix(a,b,t){return a.map(function(v,i){return Math.round(v+(b[i]-v)*t)})}
+  function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+
+  var heroCopy=document.getElementById('heroCopy'), melt=document.getElementById('melt'), wall=document.getElementById('wall'),
+      care=document.getElementById('care'), figs=[].slice.call(document.querySelectorAll('#pics figure')), items=[].slice.call(document.querySelectorAll('#list li')),
+      rail=document.getElementById('rail'), steps=document.getElementById('steps'), wayLine=document.getElementById('wayLine'),
+      pauseImg=document.getElementById('pauseImg'), lastY=0, cur=-1, shownBg='',
+      studioImgs=[].slice.call(document.querySelectorAll('.studio .ph img')),
+      exs=[].slice.call(document.querySelectorAll('#names .ex')), portraits=[].slice.call(document.querySelectorAll('#portrait figure')),
+      hoverEx=-1, curEx=0, darks=[].slice.call(document.querySelectorAll('[data-dark]'));
+
+  function frame(){
+    var y=window.scrollY, H=innerHeight, probe=y+H*.6;
+
+    /* 1. background tone */
+    var col=secs[0].c;
+    for(var i=0;i<secs.length;i++){
+      var r=secs[i].el.getBoundingClientRect(), a=r.top+y, b=a+r.height;
+      if(probe>=a&&probe<b){
+        var next=secs[i+1]?secs[i+1].c:secs[i].c, span=Math.min(r.height*.45,H*.9), t=Math.max(0,(probe-(b-span))/span);
+        col=mix(secs[i].c,next,ease(Math.min(1,t)));break;
+      }
+      if(i===secs.length-1&&probe>=b) col=secs[i].c;
+    }
+    var bg='rgb('+col.join(',')+')';
+    if(bg!==shownBg){body.style.background=bg;document.documentElement.style.background=bg;top.style.setProperty('--bgc','rgba('+col.join(',')+',.92)');shownBg=bg}
+    var lum=(col[0]*.299+col[1]*.587+col[2]*.114)/255;
+    body.classList.toggle('dark',lum<.6);
+    /* header turns cream over the deep green panels and the photo band */
+    var od=false;for(var d=0;d<darks.length;d++){var dr=darks[d].getBoundingClientRect();if(dr.top<=42&&dr.bottom>=42){od=true;break}}
+    top.classList.toggle('on-dark',od);
+
+    /* 2. header hides while reading down, returns when scrolling up */
+    top.classList.toggle('scrolled',y>40);
+    if(y>H&&y>lastY+3) top.classList.add('hide'); else if(y<lastY-3||y<H) top.classList.remove('hide');
+    lastY=y;
+
+    /* 3. hero settles back as you leave it */
+    var hp=Math.min(1,y/H);
+    heroCopy.style.transform='translate3d(0,'+(y*.22).toFixed(1)+'px,0)';heroCopy.style.opacity=(1-hp*1.3).toFixed(3);
+    melt.style.transform='translate3d(0,'+(y*.12).toFixed(1)+'px,0)';
+
+    /* 4. the wall's shadows fade as the page moves into deeper colour */
+    wall.style.opacity=Math.max(0,Math.min(1,(lum-.55)/.3)).toFixed(3);
+    wall.style.transform='translate3d(0,'+(-(y*.04)%200).toFixed(1)+'px,0)';
+
+    /* 5. statement words */
+    var sr=st.getBoundingClientRect(), sp=(H*.82-sr.top)/(H*.45+sr.height), k=Math.max(0,Math.min(1,sp))*words.length;
+    for(var w=0;w<words.length;w++) words[w].classList.toggle('lit',w<k);
+
+    /* 6. care: one area at a time while the stage holds still */
+    var cr=care.getBoundingClientRect(), cp=Math.max(0,Math.min(1,-cr.top/(cr.height-H)));
+    var idx=Math.min(items.length-1,Math.floor(cp*items.length*.999));
+    if(idx!==cur){cur=idx;items.forEach(function(li,j){li.classList.toggle('on',j===idx)});figs.forEach(function(f,j){f.classList.toggle('on',j===idx)})}
+    var li=items[idx];if(li) rail.style.height=(li.offsetTop+22-8)+'px';
+
+    /* 7. the line that connects the three steps draws itself */
+    var wr=steps.getBoundingClientRect(), wp=Math.max(0,Math.min(1,(H*.7-wr.top)/wr.height));
+    wayLine.setAttribute('y2',(wp*100).toFixed(2)+'%');
+
+    /* 8. pause picture drifts slower than the page */
+    var pr=pauseImg.parentNode.getBoundingClientRect();
+    if(pr.bottom>0&&pr.top<H){var c=(pr.top+pr.height/2-H/2)/H;pauseImg.style.transform='translate3d(0,'+(-c*8).toFixed(2)+'%,0)'}
+
+    /* 9. studio pictures drift a little slower than the page */
+    for(var s=0;s<studioImgs.length;s++){var sr2=studioImgs[s].parentNode.getBoundingClientRect();
+      if(sr2.bottom>0&&sr2.top<H){var c2=(sr2.top+sr2.height/2-H/2)/H;studioImgs[s].style.transform='translate3d(0,'+(-c2*6).toFixed(2)+'%,0)'}}
+
+    /* 10. experts: the name nearest the middle of the screen (or under the pointer) is in focus */
+    var ei=hoverEx;
+    if(ei<0){var best=1e9;for(var e=0;e<exs.length;e++){var er=exs[e].getBoundingClientRect(),d=Math.abs(er.top+er.height/2-H*.5);if(d<best){best=d;ei=e}}}
+    if(ei!==curEx){curEx=ei;exs.forEach(function(x,j){x.classList.toggle('on',j===ei)});portraits.forEach(function(f,j){f.classList.toggle('on',j===ei)})}
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* the six areas in the pinned list open their full studio chapter */
+  var ids=['s-fitness','s-skin','s-physio','s-grooming','s-cafe','s-mind'];
+  items.forEach(function(li,j){li.style.cursor='pointer';li.addEventListener('click',function(){var t=document.getElementById(ids[j]);
+    if(lenis) lenis.scrollTo(t,{duration:2.2}); else t.scrollIntoView({behavior:'smooth'})})});
+
+  /* experts: hovering a name brings their portrait forward */
+  exs.forEach(function(li,j){li.addEventListener('pointerenter',function(){hoverEx=j});li.addEventListener('pointerleave',function(){hoverEx=-1})});
+
+  /* questions open softly, one at a time */
+  var qs=[].slice.call(document.querySelectorAll('#qs .q'));
+  qs.forEach(function(q){q.querySelector('button').addEventListener('click',function(){
+    var open=!q.classList.contains('open');
+    qs.forEach(function(o){o.classList.remove('open');o.querySelector('button').setAttribute('aria-expanded','false')});
+    if(open){q.classList.add('open');this.setAttribute('aria-expanded','true')}
+    setTimeout(function(){if(lenis) lenis.resize()},950);
+  })});
+
+  /* shadows lean a little with the pointer */
+  var lean=document.getElementById('lean');
+  addEventListener('pointermove',function(e){lean.style.transform='translate3d('+((e.clientX/innerWidth-.5)*-26).toFixed(1)+'px,'+((e.clientY/innerHeight-.5)*-16).toFixed(1)+'px,0)'});
+})();
+</script>
+</body>
+</html>

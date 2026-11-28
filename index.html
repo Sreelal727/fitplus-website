@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitplus — All website versions</title>
+<meta name="description" content="Every Fitplus website version in one place: the live Evergreen site, its studio pages, five design directions and the earlier options.">
+<link rel="icon" href="assets/brand/brandmark-48.png">
+<link rel="apple-touch-icon" href="assets/brand/brandmark-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0C2420;--deep:#12322B;--green:#1B473D;--sage:#A8C5B4;--cream:#F1ECE2;--paper:#F7F3EA;--soft:#C9D6CF;--peach:#E7B99C}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--deep)}
+body{background:var(--deep);color:var(--paper);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,video{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{max-width:1240px;margin:0 auto;padding:56px clamp(16px,4vw,44px) 96px}
+.logo{height:22px;width:auto}
+.k{display:block;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--peach)}
+header .k{margin-top:64px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(42px,7vw,92px);line-height:1;letter-spacing:-.02em;margin:16px 0 20px;max-width:14ch}
+h1 em,h3 em{color:var(--peach);font-style:italic}
+.lede{color:var(--soft);max-width:56ch;font-size:17px}
+section{margin-top:80px}
+section>.k{margin-bottom:8px}
+h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(28px,3.4vw,42px);line-height:1.1;margin-bottom:24px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card{display:flex;flex-direction:column;background:var(--green);border-radius:24px;overflow:hidden;border:1px solid rgba(201,214,207,.12);transition:transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .8s,border-color .8s}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 70px rgba(0,0,0,.28);border-color:rgba(231,185,156,.4)}
+.pic{aspect-ratio:4/3;overflow:hidden;background:var(--night)}
+.pic img,.pic video{transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .pic img,.card:hover .pic video{transform:scale(1.05)}
+.body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:26px;line-height:1.15}
+.body p{color:var(--soft);font-size:14.5px}
+.go{margin-top:auto;padding-top:12px;font-size:13px;font-weight:500;color:var(--peach)}
+.go::after{content:" →"}
+/* the live site gets the big card */
+.feature{display:grid;grid-template-columns:1.5fr 1fr}
+.feature .pic{aspect-ratio:auto;min-height:420px;position:relative}
+.feature .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,36,32,0) 55%,rgba(27,71,61,.9))}
+.feature .body{padding:36px 34px;justify-content:center;gap:12px}
+.feature .body h3{font-size:clamp(32px,3.6vw,48px)}
+.badge{align-self:flex-start;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;background:var(--peach);color:var(--night);padding:6px 12px;border-radius:99px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips a{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:99px;background:rgba(247,243,234,.08);border:1px solid rgba(201,214,207,.16);font-size:13.5px;transition:background .5s,border-color .5s}
+.chips a:hover{background:rgba(231,185,156,.16);border-color:rgba(231,185,156,.5)}
+.chips img{width:28px;height:28px;border-radius:50%}
+footer{margin-top:96px;padding-top:28px;border-top:1px solid rgba(201,214,207,.14);color:var(--soft);font-size:13.5px;max-width:80ch}
+@media(max-width:860px){.feature{grid-template-columns:1fr}.feature .pic{min-height:0;aspect-ratio:16/10}.feature .pic::after{background:linear-gradient(180deg,rgba(12,36,32,0) 60%,rgba(27,71,61,.9))}.feature .body{padding:24px 22px 28px}}
+@media(prefers-reduced-motion:reduce){.card,.pic img,.pic video{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="assets/brand/logo_dark.webp" alt="Fitplus" width="154" height="22">
+    <span class="k">Website versions</span>
+    <h1>Every Fitplus site, <em>in one place.</em></h1>
+    <p class="lede">Start with the live site at the top. Below it are the six studio pages, the five design directions we explored, and the earlier options, so you can compare them side by side.</p>
+  </header>
+
+  <section>
+    <span class="k">The live site</span>
+    <a class="card feature" href="home/">
+      <div class="pic"><video muted loop autoplay playsinline preload="metadata" poster="assets/media/leaves.webp">
+        <source src="assets/media/leaves-720.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
+        <source src="assets/media/leaves-720.h264.mp4" type="video/mp4">
+      </video></div>
+      <div class="body">
+        <span class="badge">Current</span>
+        <h3>Evergreen, <em>cinematic.</em></h3>
+        <p>The full website: logo intro with sound, a video hero that settles into a rounded frame, sheets that slide over each other, arch photos, a sideways walk through the studios and smooth, slow scrolling.</p>
+        <span class="go">Open the site</span>
+      </div>
+    </a>
+    <div class="chips" aria-label="Studio pages">
+      <a href="studios/fitness.html"><img src="assets/thumbs/fitness.webp" alt="">Fitness</a>
+      <a href="studios/skin.html"><img src="assets/thumbs/skin.webp" alt="">Skin</a>
+      <a href="studios/physio.html"><img src="assets/thumbs/physio.webp" alt="">Physio</a>
+      <a href="studios/grooming.html"><img src="assets/thumbs/grooming.webp" alt="">Grooming</a>
+      <a href="studios/cafe.html"><img src="assets/thumbs/cafe.webp" alt="">Café</a>
+      <a href="studios/mind.html"><img src="assets/thumbs/mind.webp" alt="">Mind</a>
+    </div>
+  </section>
+
+  <section>
+    <span class="k">Design directions</span>
+    <h2>Five ways the site could look</h2>
+    <div class="grid">
+      <a class="card" href="designs/sanctuary.html"><div class="pic"><img src="assets/light/robe.webp" alt="" loading="lazy"></div><div class="body"><h3>Sanctuary</h3><p>Calm and editorial. Cream and serif type, swaying leaf shadows, words that fill in with ink.</p><span class="go">Open</span></div></a>
+      <a class="card" href="designs/clinic.html"><div class="pic"><img src="assets/photos/physio.webp" alt="" loading="lazy"></div><div class="body"><h3>Clinic</h3><p>Clean and credible. White and green, sliding headlines, a studio ticker and stacking cards.</p><span class="go">Open</span></div></a>
+      <a class="card" href="designs/evergreen.html"><div class="pic"><img src="assets/media/leaves.webp" alt="" loading="lazy"></div><div class="body"><h3>Evergreen</h3><p>Bold brand green. Cinematic hero, an 80 that counts up, drifting outlined words, studio tabs.</p><span class="go">Open</span></div></a>
+      <a class="card" href="designs/journal.html"><div class="pic"><img src="assets/photos/facial.webp" alt="" loading="lazy"></div><div class="body"><h3>Journal</h3><p>A magazine story. Letters that drop in, chapters for each studio, highlighter quotes.</p><span class="go">Open</span></div></a>
+      <a class="card" href="designs/bento.html"><div class="pic"><img src="assets/photos/fitness.webp" alt="" loading="lazy"></div><div class="body"><h3>Bento</h3><p>Warm and app-like. Rounded cards that pop in, a spinning badge, and a “where to start” picker.</p><span class="go">Open</span></div></a>
+    </div>
+  </section>
+
+  <section>
+    <span class="k">Earlier versions</span>
+    <h2>Where it started</h2>
+    <div class="grid">
+      <a class="card" href="home/evergreen-v1.html"><div class="pic"><img src="assets/home/hero.webp" alt="" loading="lazy"></div><div class="body"><h3>Evergreen, first build</h3><p>The first Evergreen version of the full site, before the cinematic pass.</p><span class="go">Open</span></div></a>
+      <a class="card" href="home/classic.html"><div class="pic"><img src="assets/home/skin.webp" alt="" loading="lazy"></div><div class="body"><h3>Classic one-page</h3><p>The long single page built from Melt: the wall colour shifts from cream to sage to deep green.</p><span class="go">Open</span></div></a>
+      <a class="card" href="breathe/"><div class="pic"><img src="assets/media/leaves.webp" alt="" loading="lazy" style="object-position:70% 50%"></div><div class="body"><h3>Option 1 · Breathe</h3><p>Slow-motion sunlight through leaves, words appearing one by one, and a quiet breathing line.</p><span class="go">Open</span></div></a>
+      <a class="card" href="light/?look=melt"><div class="pic"><img src="assets/light/serum.webp" alt="" loading="lazy"></div><div class="body"><h3>Option 2 · Light &amp; Shadow</h3><p>Three picture styles (Melt, Window and Pair) over a wall of window light. A switch at the bottom flips between them.</p><span class="go">Open</span></div></a>
+    </div>
+  </section>
+
+  <footer>Photos are from Unsplash and the video from Mixkit, both free for commercial use. Text and contact details are placeholders.</footer>
+</div>
+</body>
+</html>

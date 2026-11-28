@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitplus · Design options</title>
+<link rel="icon" href="../assets/brand/brandmark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Inter";src:url(../assets/fonts/Inter-400.ttf) format("truetype");font-weight:400}
+@font-face{font-family:"Inter";src:url(../assets/fonts/Inter-600.ttf) format("truetype");font-weight:600}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#12322B;color:#F3F1E7;font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:64px clamp(20px,4vw,44px) 80px}
+.logo{height:22px;width:auto}
+.k{display:block;margin-top:56px;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#E7B99C}
+h1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(44px,6vw,76px);line-height:1.02;margin:14px 0 16px}
+h1 em{color:#E7B99C}
+.lede{color:#C9D6CF;max-width:52ch;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px;margin-top:48px}
+.card{display:flex;flex-direction:column;background:#1B473D;border-radius:24px;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(0,0,0,.3)}
+.card .ph{height:210px;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;transition:scale 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{scale:1.06}
+.card .t{padding:22px 24px 26px;display:flex;flex-direction:column;gap:6px}
+.card .n{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#E7B99C}
+.card h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:30px;line-height:1.1}
+.card p{color:#C9D6CF;font-size:15px}
+.card.live{background:#E7B99C;color:#12322B}
+.card.live .n{color:#7A3E1F}.card.live p{color:#3F342D}
+.note{margin-top:40px;color:#C9D6CF;font-size:14px;max-width:70ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="logo" src="../assets/brand/logo_dark.png" alt="Fitplus">
+  <span class="k">Website directions</span>
+  <h1>Five ways Fitplus <em>could look.</em></h1>
+  <p class="lede">Each one uses the same content and photos, with its own layout, type and motion. Open one and scroll.</p>
+  <div class="grid">
+    <a class="card live" href="../home/"><div class="ph"><img src="../assets/home/hero.jpg" alt=""></div><div class="t"><span class="n">Live site · chosen</span><h2>Evergreen, built</h2><p>The full Evergreen website with the logo intro, studio pages and every effect working.</p></div></a>
+    <a class="card" href="sanctuary.html"><div class="ph"><img src="../assets/home/pause.jpg" alt=""></div><div class="t"><span class="n">Option 1</span><h2>Sanctuary</h2><p>Calm and editorial. Cream and serif type, swaying leaf shadows, words that fill in with ink.</p></div></a>
+    <a class="card" href="clinic.html"><div class="ph"><img src="../assets/studios/skin.jpg" alt=""></div><div class="t"><span class="n">Option 2</span><h2>Clinic</h2><p>Clean and credible. White and green, sliding headlines, a studio ticker and stacking cards.</p></div></a>
+    <a class="card" href="evergreen.html"><div class="ph"><img src="../assets/studios/fitness.jpg" alt=""></div><div class="t"><span class="n">Option 3</span><h2>Evergreen</h2><p>Bold brand green. Cinematic hero, an 80 that counts up, drifting outlined words, studio tabs.</p></div></a>
+    <a class="card" href="journal.html"><div class="ph"><img src="../assets/studios/mind.jpg" alt=""></div><div class="t"><span class="n">Option 4</span><h2>Journal</h2><p>A magazine story. Letters that drop in, chapters for each studio, highlighter quotes.</p></div></a>
+    <a class="card" href="bento.html"><div class="ph"><img src="../assets/studios/cafe.jpg" alt=""></div><div class="t"><span class="n">Option 5</span><h2>Bento</h2><p>Warm and app-like. Rounded cards that pop in, a spinning badge, and a “where to start” picker.</p></div></a>
+  </div>
+  <p class="note">Scroll-linked effects in options 1–5 (reveals, parallax, highlighter sweeps) play in Chrome and Edge; Safari and Firefox show those sections still. The live site’s effects work in every browser.</p>
+</div>
+</body>
+</html>

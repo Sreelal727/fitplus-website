@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitplus · Bento (design option)</title>
+<link rel="icon" href="../assets/brand/brandmark.png">
+<style>body{margin:0}
+.dc-back{position:fixed;left:16px;bottom:16px;z-index:999;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(20,20,19,.82);color:#fff;font:600 13px/1 system-ui,sans-serif;text-decoration:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.dc-back:hover{background:#141413;color:#fff}</style>
+</head>
+<body>
+<!-- converted from the Claude Design canvas "Fitplus Website Directions" by _convert.py; runs on dc-lite.js -->
+<div id="app"></div>
+<a class="dc-back" href="./">← All designs</a>
+<template id="dc">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&amp;display=swap">
+<style>
+body{margin:0;background:#F3EEE4}
+a{color:#1B473D}a:hover{color:#B36A43}
+.bx{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#2B2622;background:#F3EEE4;line-height:1.55}
+.bx *{box-sizing:border-box}
+.bx .wrap{max-width:1320px;margin:0 auto;padding:0 32px}
+.bx h1,.bx h2,.bx h3{margin:0;letter-spacing:-.03em;font-weight:800}
+.bx .card{border-radius:28px;padding:32px;position:relative;overflow:hidden}
+.bx .pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;background:#FFFFFF;color:#1B473D;align-self:start}
+.bx .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(200px,auto);gap:16px}
+.bx .s2{grid-column:span 2}.bx .r2{grid-row:span 2}
+.bx .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.bx .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;background:#1B473D;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:15px;border:0;cursor:pointer;font-family:inherit}
+.bx .btn:hover{background:#B36A43;color:#FFFFFF}
+.bx .goal{min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid #1B473D;background:#FFFFFF;color:#1B473D;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.bx .goal:focus-visible,.bx .faq button:focus-visible{outline:2px solid #B36A43;outline-offset:3px}
+.bx .field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.bx .field input,.bx .field select{height:52px;border:0;border-radius:14px;padding:0 16px;font:inherit;font-weight:500;font-size:16px;background:#FFFFFF;color:#2B2622}
+.bx .faq button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;width:100%;min-height:60px;font-weight:700;font-size:17px;color:#2B2622}
+@keyframes fx-pop{from{opacity:0;translate:0 34px;scale:.95}to{opacity:1;translate:0 0;scale:1}}
+@keyframes fx-spin{to{transform:rotate(360deg)}}
+@keyframes fx-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fx-in-a{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+@keyframes fx-in-b{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+@keyframes fx-rise{from{opacity:0;translate:0 44px;scale:.97}to{opacity:1;translate:0 0;scale:1}}
+@keyframes fx-mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes fx-bob{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.bx .card{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.bx .lift:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 26px 50px rgba(43,38,34,.14)}
+.bx .lift img{transition:scale 1.2s cubic-bezier(.2,.7,.2,1)}
+.bx .lift:hover img{scale:1.07}
+.bx .imgclip{overflow:hidden;border-radius:20px}
+.bx .imgclip img{display:block}
+.bx .badge{position:absolute;right:28px;top:28px;width:124px;height:124px}
+.bx .badge svg{width:100%;height:100%;display:block}
+.bx .bar{height:12px;border-radius:999px;background:rgba(43,38,34,.15);overflow:hidden;margin-top:12px}
+.bx .bar i{display:block;height:100%;width:80%;background:#1B473D;border-radius:999px;transform-origin:0 50%}
+.bx .mq{overflow:hidden;white-space:nowrap;padding:10px 0}
+.bx .mq-track{display:inline-flex}
+.bx .mq-track > span{display:inline-flex;gap:12px;padding-right:12px}
+.bx .mq-track b{background:#FFFFFF;border-radius:999px;padding:14px 24px;font-weight:700;color:#1B473D;font-size:17px}
+.bx .mq-track b.alt{background:#1B473D;color:#FFFFFF}
+.bx .mq-track b.rust{background:#E7B99C;color:#2B2622}
+.bx .goal{transition:background .3s,transform .3s,border-color .3s}.bx .goal:hover{transform:translateY(-2px)}
+.bx .btn{transition:transform .35s,background .35s}.bx .btn:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:no-preference){
+.bx .pop{animation:fx-pop .9s cubic-bezier(.2,.7,.2,1) both}
+.bx .p2{animation-delay:.12s}.bx .p3{animation-delay:.24s}.bx .p4{animation-delay:.36s}
+.bx .badge svg{animation:fx-spin 18s linear infinite}
+.bx .bar i{animation:fx-grow 1.6s cubic-bezier(.2,.7,.2,1) .9s both}
+.bx .ga{animation:fx-in-a .6s cubic-bezier(.2,.7,.2,1) both}.bx .gb{animation:fx-in-b .6s cubic-bezier(.2,.7,.2,1) both}
+.bx .mq-track{animation:fx-mq 32s linear infinite}
+.bx .mq.rev .mq-track{animation-direction:reverse}
+.bx .bob{animation:fx-bob 4s ease-in-out infinite}
+@supports (animation-timeline: view()){
+.bx .rv{animation:fx-rise linear both;animation-timeline:view();animation-range:entry 0% entry 50%}
+}
+}
+@media (max-width:980px){
+.bx .wrap{padding:0 16px}
+.bx .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bx .g3{grid-template-columns:minmax(0,1fr)}
+.bx .navlinks{display:none}
+.bx .big{font-size:48px!important}
+}
+@media (max-width:620px){
+.bx .bento{grid-template-columns:minmax(0,1fr)}
+.bx .s2{grid-column:auto}.bx .r2{grid-row:auto}
+}
+</style>
+</helmet>
+<div class="bx">
+
+<header class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 84px">
+<img src="../assets/brand/logo_light.png" alt="Fitplus" style="height: 22px; width: auto">
+<nav class="navlinks" style="display: flex; gap: 6px; background: #FFFFFF; border-radius: 999px; padding: 6px">
+<a href="#studios" style="text-decoration: none; color: #2B2622; padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600">Studios</a>
+<a href="#start" style="text-decoration: none; color: #2B2622; padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600">Where to start</a>
+<a href="#team" style="text-decoration: none; color: #2B2622; padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600">Team</a>
+<a href="#faq" style="text-decoration: none; color: #2B2622; padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600">FAQ</a>
+</nav>
+<a class="btn" href="#join" style="min-height: 44px">Enquire</a>
+</header>
+
+<section class="wrap" style="padding-top: 8px; padding-bottom: 16px">
+<div class="bento">
+<div class="card s2 r2 pop" style="background: #1B473D; color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 560px">
+<span class="pill" style="background: rgba(255,255,255,.14); color: #FFFFFF">A private wellness club by Hawaii</span>
+<div class="badge" aria-hidden="true"><svg viewBox="0 0 124 124"><defs><path id="fxcircle" d="M62,62 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"></path></defs><text font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#E7B99C"><textPath href="#fxcircle" textLength="296" lengthAdjust="spacing">THRIVING LIFE · FITPLUS · BY HAWAII ·</textPath></text><path d="M58 46h8v12h12v8H66v12h-8V66H46v-8h12z" fill="#E7B99C"></path></svg></div>
+<div style="display: flex; flex-direction: column; gap: 18px">
+<h1 class="big" style="font-size: 72px; line-height: 1">Six kinds of care. <span style="color: #E7B99C; font-style: italic; font-weight: 500">One calm place.</span></h1>
+<p style="margin: 0; font-size: 18px; color: #D6E3DC; max-width: 40ch">Fitness, skin, physio, grooming, food and mind, with every specialist working from the same plan for you.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="btn" href="#join" style="background: #E7B99C; color: #1B473D">Request an invitation</a>
+<a class="btn" href="#start" style="background: rgba(255,255,255,.12)">Find where to start</a>
+</div>
+</div>
+</div>
+<div class="card s2 pop p2 lift" style="padding: 0; min-height: 280px">
+<img src="../assets/home/hero.jpg" alt="A member holding a singing bowl" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<span class="pill bob" style="position: absolute; left: 20px; bottom: 20px">Take your time. Nobody rushes here.</span>
+</div>
+<div class="card pop p3 lift" style="background: #E7B99C; color: #2B2622; display: flex; flex-direction: column; justify-content: space-between; gap: 12px">
+<span style="font-size: 14px; font-weight: 700">Our philosophy</span>
+<div><div style="font-size: 64px; font-weight: 800; line-height: 1; letter-spacing: -.04em">80/20</div><div class="bar" aria-hidden="true"><i></i></div><p style="margin: 8px 0 0; font-size: 14px">80% within you, 20% around you. We look after the twenty, and help you grow the eighty.</p></div>
+</div>
+<div class="card pop p4 lift" style="background: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; gap: 12px">
+<span style="font-size: 14px; font-weight: 700; color: #1B473D">Our vision</span>
+<p style="margin: 0; font-size: 22px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em">Wellness made simple, and within everyone’s reach.</p>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="padding-bottom: 16px">
+<div class="g3">
+<sc-for list="{{ mission }}" as="m" hint-placeholder-count="3">
+<div class="card rv lift" style="background: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
+<span style="width: 40px; height: 40px; border-radius: 12px; background: #E3ECE7; color: #1B473D; display: flex; align-items: center; justify-content: center; font-weight: 800">{{ m.n }}</span>
+<h3 style="font-size: 21px">{{ m.t }}</h3>
+<p style="margin: 0; color: #5C524A; font-size: 15px">{{ m.d }}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section class="wrap" style="padding-bottom: 16px">
+<div class="card" style="background: #FFFFFF; display: flex; flex-wrap: wrap; gap: 28px; align-items: center">
+<img src="../assets/team/muhammed-ali.jpg" alt="Muhammed Ali P" style="width: 120px; height: 150px; object-fit: cover; border-radius: 20px">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 26px; font-weight: 600; line-height: 1.3; letter-spacing: -.02em">“Happiness isn’t something anyone can hand us. It begins <span style="color: #1B473D; font-style: italic">within</span>, and grows through inner peace, self-acceptance and a hopeful mind.”</p>
+<span style="font-size: 14px; color: #5C524A">Muhammed Ali P · CMD, Hawaii Group International</span>
+</div>
+</div>
+</section>
+
+<section style="padding-top: 64px" aria-hidden="true">
+<div class="mq"><div class="mq-track">
+<span><b>EMS training</b><b class="alt">Red light therapy</b><b>Sauna &amp; ice bath</b><b class="rust">Doctor-led skin care</b><b>Physiotherapy</b><b class="alt">Wellness massage</b><b>Occasion grooming</b><b class="rust">High-protein meals</b><b>Counselling</b></span>
+<span><b>EMS training</b><b class="alt">Red light therapy</b><b>Sauna &amp; ice bath</b><b class="rust">Doctor-led skin care</b><b>Physiotherapy</b><b class="alt">Wellness massage</b><b>Occasion grooming</b><b class="rust">High-protein meals</b><b>Counselling</b></span>
+</div></div>
+<div class="mq rev"><div class="mq-track">
+<span><b class="rust">Awareness</b><b>Knowledge</b><b class="alt">Willpower</b><b>Effort</b><b class="rust">Responsibility</b><b>Body toning</b><b class="alt">Aerobic studio</b><b>Half-cooked meals</b><b>Stress &amp; sleep</b></span>
+<span><b class="rust">Awareness</b><b>Knowledge</b><b class="alt">Willpower</b><b>Effort</b><b class="rust">Responsibility</b><b>Body toning</b><b class="alt">Aerobic studio</b><b>Half-cooked meals</b><b>Stress &amp; sleep</b></span>
+</div></div>
+</section>
+
+<section id="studios" class="wrap" style="padding-top: 80px; padding-bottom: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 24px">
+<h2 class="big" style="font-size: 56px; line-height: 1.02">The six studios</h2>
+<p style="margin: 0; max-width: 38ch; color: #5C524A">Every studio has its own specialist and its own quiet routine, all working from the same plan for you.</p>
+</div>
+<div class="g3">
+<sc-for list="{{ studios }}" as="s" hint-placeholder-count="6">
+<article class="card rv lift" style="background: #FFFFFF; padding: 12px; display: flex; flex-direction: column; gap: 0">
+<div class="imgclip" style="height: 230px"><img src="{{ s.img }}" alt="{{ s.name }}" style="width: 100%; height: 100%; object-fit: cover"></div>
+<div style="padding: 20px 14px 14px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #B36A43">{{ s.brand }}</span>
+<h3 style="font-size: 24px">{{ s.line }}</h3>
+<p style="margin: 0; color: #5C524A; font-size: 15px">{{ s.desc }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ s.items }}" as="it" hint-placeholder-count="3"><span style="font-size: 13px; font-weight: 600; background: #E3ECE7; color: #1B473D; border-radius: 999px; padding: 5px 12px">{{ it }}</span></sc-for></div>
+<div style="margin-top: auto; padding-top: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 14px"><span style="color: #5C524A">Led by <strong style="color: #2B2622">{{ s.lead }}</strong></span><a href="#join" aria-label="Enquire about {{ s.name }}" style="width: 44px; height: 44px; border-radius: 50%; background: #1B473D; color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none">→</a></div>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section id="start" class="wrap" style="padding-top: 80px; padding-bottom: 16px">
+<div class="card" style="background: #1B473D; color: #FFFFFF; padding: 48px; display: flex; flex-direction: column; gap: 24px">
+<span class="pill" style="background: rgba(255,255,255,.14); color: #FFFFFF">Where to start</span>
+<h2 class="big" style="font-size: 48px; line-height: 1.05; max-width: 20ch">What would you most like to change?</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{ goals }}" as="g" hint-placeholder-count="4">
+<button type="button" class="goal" aria-pressed="{{ g.pressed }}" onClick="{{ g.pick }}" style="{{ g.style }}">{{ g.label }}</button>
+</sc-for>
+</div>
+<div class="{{ goalCls }}" style="background: rgba(255,255,255,.08); border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; color: #D6E3DC">{{ goal.note }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{ goal.picks }}" as="p" hint-placeholder-count="3"><span style="background: #E7B99C; color: #1B473D; font-weight: 700; border-radius: 14px; padding: 12px 18px">{{ p }}</span></sc-for>
+</div>
+<span style="font-size: 13px; color: #BFD2C8">A starting point only. Your plan is written together on your first visit.</span>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top: 16px; padding-bottom: 16px">
+<div class="g3">
+<sc-for list="{{ steps }}" as="st" hint-placeholder-count="3">
+<div class="card rv lift" style="background: {{ st.bg }}; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 14px; font-weight: 700; color: #B36A43">{{ st.k }}</span>
+<h3 style="font-size: 24px">{{ st.t }}</h3>
+<p style="margin: 0; color: #5C524A">{{ st.d }}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="team" class="wrap" style="padding-top: 80px; padding-bottom: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 24px">
+<h2 class="big" style="font-size: 56px; line-height: 1.02">People who remember you</h2>
+<p style="margin: 0; max-width: 36ch; color: #5C524A">One specialist leads each kind of care, with Noor Fathima running operations behind them.</p>
+</div>
+<div class="bento" style="grid-auto-rows: auto">
+<sc-for list="{{ team }}" as="p" hint-placeholder-count="6">
+<div class="card rv lift" style="background: #FFFFFF; padding: 12px; display: flex; flex-direction: column; gap: 12px">
+<div class="imgclip" style="aspect-ratio: 1 / 1"><img src="{{ p.img }}" alt="{{ p.name }}" style="width: 100%; height: 100%; object-fit: cover; object-position: top"></div>
+<div style="padding: 0 8px 8px"><h3 style="font-size: 19px">{{ p.name }}</h3><span style="font-size: 14px; color: #1B473D; font-weight: 600">{{ p.role }}</span></div>
+</div>
+</sc-for>
+<div class="card s2" style="background: #E7B99C; display: flex; flex-direction: column; justify-content: center; gap: 12px">
+<h3 style="font-size: 28px; line-height: 1.15">You’ll know them by name, and they’ll know your story.</h3>
+<a class="btn" href="#join" style="align-self: start">Meet them on a private visit</a>
+</div>
+</div>
+</section>
+
+<section id="faq" class="wrap" style="padding-top: 80px; padding-bottom: 16px">
+<div class="card" style="background: #FFFFFF; padding: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px"><h2 class="big" style="font-size: 48px; line-height: 1.05">Questions, answered.</h2><p style="margin: 0; color: #5C524A">Anything else? Ask us on your private visit.</p></div>
+<div class="faq">
+<sc-for list="{{ faqs }}" as="f" hint-placeholder-count="5">
+<div style="border-bottom: 1px solid #EAE3D6">
+<button type="button" onClick="{{ f.toggle }}" aria-expanded="{{ f.expanded }}"><span>{{ f.q }}</span><span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #1B473D; color: #FFFFFF; display: flex; align-items: center; justify-content: center">{{ f.sign }}</span></button>
+<sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 18px; color: #5C524A">{{ f.a }}</p></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="join" class="wrap" style="padding-top: 16px; padding-bottom: 32px">
+<div class="card" style="background: #1B473D; color: #FFFFFF; padding: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 36px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 14px"><h2 class="big" style="font-size: 52px; line-height: 1.02">By membership only, and deliberately few.</h2><p style="margin: 0; color: #D6E3DC">Annual membership with limited places. Individual, couple and family options; pause any time for travel, illness or pregnancy.</p></div>
+<form style="display: flex; flex-direction: column; gap: 14px; color: #FFFFFF">
+<label class="field">Your name<input type="text" name="name" autocomplete="name"></label>
+<label class="field">Phone<input type="tel" name="phone" autocomplete="tel"></label>
+<label class="field">Most interested in<select name="interest"><option>Everything</option><option>Fitness &amp; Recovery</option><option>Skin Clinic</option><option>Physio &amp; Rehab</option><option>Salon &amp; Grooming</option><option>Resto-Cafe</option><option>Mind &amp; Counselling</option></select></label>
+<button type="button" class="btn" style="background: #E7B99C; color: #1B473D">Request an invitation</button>
+</form>
+</div>
+</section>
+
+<footer class="wrap" style="padding-bottom: 40px">
+<div class="card" style="background: #FFFFFF; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 14px; color: #5C524A; padding: 28px 32px">
+<img src="../assets/brand/logo_light.png" alt="Fitplus" style="height: 20px; width: auto">
+<span>[Club address] · [Opening hours]</span>
+<span>[Phone] · [Email]</span>
+</div>
+</footer>
+
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7000}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { goal: 0, open: 0 }; }
+  renderVals() {
+    var self = this;
+    var gl = [
+      { label: 'Get stronger', note: 'Start on the training floor, with food and recovery built around it.', picks: ['Fitness & Recovery', 'Resto-Cafe', 'Physio & Rehab'] },
+      { label: 'Recover from an injury', note: 'Begin with your physio, then step back onto the training floor on one shared plan.', picks: ['Physio & Rehab', 'Fitness & Recovery'] },
+      { label: 'Feel good in my skin', note: 'A doctor’s consultation first, with grooming and food that support it.', picks: ['Skin Clinic', 'Salon & Grooming', 'Resto-Cafe'] },
+      { label: 'Calm a busy mind', note: 'Counselling sits at the centre of Fitplus. Sleep, food and movement follow.', picks: ['Mind & Counselling', 'Resto-Cafe', 'Fitness & Recovery'] },
+      { label: 'Eat better', note: 'Your nutritionist and the kitchen work together, so what you order matches your plan.', picks: ['Resto-Cafe', 'Mind & Counselling'] }
+    ];
+    var goals = gl.map(function (g, i) { var on = self.state.goal === i; return { label: g.label, pressed: on ? 'true' : 'false', style: on ? 'background: #E7B99C; border-color: #E7B99C' : '', pick: function () { self.setState({ goal: i }); } }; });
+    var faqs = [
+      ['What is EMS training?', 'Electrical muscle stimulation: gentle pulses through a light suit while you move, so a short coached session works your whole body.'],
+      ['Can I join for just one studio?', 'Start with what you need most. Your membership covers the whole club, so your plan can grow.'],
+      ['Do I need to be fit to start?', 'Not at all. Every plan starts from where you are today.'],
+      ['Is my information kept private?', 'Only what your plan needs is shared. Counselling stays strictly confidential.'],
+      ['Can I pause my membership?', 'Yes, for travel, illness or pregnancy.']
+    ].map(function (x, i) { var o = self.state.open === i; return { q: x[0], a: x[1], open: o, expanded: o ? 'true' : 'false', sign: o ? '−' : '+', toggle: function () { self.setState({ open: o ? -1 : i }); } }; });
+    return {
+      goals: goals, goal: gl[self.state.goal] || gl[0], faqs: faqs,
+      goalCls: self.state.goal % 2 ? 'gb' : 'ga',
+      mission: [
+        { n: '1', t: 'Knowledge you can trust', d: 'Clear, honest guidance from qualified people, so you understand what your body needs.' },
+        { n: '2', t: 'Habits that last', d: 'Small, steady routines in movement, food, rest and care that fit your real life.' },
+        { n: '3', t: 'Growth that’s yours', d: 'We guide and support; the change is yours.' }
+      ],
+      studios: [
+        { brand: 'Hawaii Fit Plus', name: 'Fitness & Recovery', line: 'Train smarter, recover deeper.', desc: 'Guided EMS with a coach, then red light, sauna and ice bath.', items: ['EMS', 'Aerobics', 'Recovery'], lead: 'Sharaf Mishal', img: '../assets/studios/fitness.jpg' },
+        { brand: 'Hawaii Skin Clinic', name: 'Skin Clinic', line: 'Skin care, with a doctor’s eye.', desc: 'A doctor’s consultation first, never a price list.', items: ['Treatments', 'Body toning', 'Skincare'], lead: 'Dr Salmanul Faris', img: '../assets/studios/skin.jpg' },
+        { brand: 'Hawaii Physio & Rehab', name: 'Physio & Rehab', line: 'Moving freely, without the ache.', desc: 'The cause of pain, not just where it shows up.', items: ['Physio', 'Rehab', 'Massage'], lead: 'Dr Mashood', img: '../assets/studios/physio.jpg' },
+        { brand: 'Fitplus Salon', name: 'Salon & Grooming', line: 'Looking like yourself, only more so.', desc: 'Private and by appointment. No waiting, no rush.', items: ['Hair', 'Beard', 'Occasion'], lead: 'Sajeer', img: '../assets/studios/styling.jpg' },
+        { brand: 'Hawaii Resto-Cafe', name: 'Resto-Cafe', line: 'Food that fits your plan.', desc: 'High-protein meals and half-cooked dishes to take home.', items: ['Meals', 'Take-home', 'Supplements'], lead: 'Shameer P', img: '../assets/studios/cafe.jpg' },
+        { brand: 'Fitplus Counselling', name: 'Mind & Counselling', line: 'A quiet room for a busy mind.', desc: 'Private, unhurried sessions. What you share stays here.', items: ['Counselling', 'Sleep', 'Habits'], lead: 'Shifa Gafoor', img: '../assets/studios/mind.jpg' }
+      ],
+      steps: [
+        { k: 'First visit', t: 'A long, slow conversation', d: 'An hour with the team about how you sleep, move, eat and feel.', bg: '#FFFFFF' },
+        { k: 'Within a week', t: 'One plan, agreed together', d: 'Your specialists write one plan, so everything pulls the same way.', bg: '#E3ECE7' },
+        { k: 'Every week', t: 'Living it, gently', d: 'Sessions, meals and check-ins fit around your life.', bg: '#FFFFFF' }
+      ],
+      team: [
+        { name: 'Sharaf Mishal', role: 'Head of Fitness', img: '../assets/team/sharaf-mishal.jpg' },
+        { name: 'Dr Salmanul Faris', role: 'Skin & Aesthetics', img: '../assets/team/salmanul-faris.jpg' },
+        { name: 'Dr Mashood', role: 'Physiotherapist', img: '../assets/team/mashood.jpg' },
+        { name: 'Sajeer', role: 'Salon & Grooming', img: '../assets/team/sajeer.jpg' },
+        { name: 'Shameer P', role: 'Resto-Cafe', img: '../assets/team/shameer.jpg' },
+        { name: 'Shifa Gafoor', role: 'Nutrition & Counselling', img: '../assets/team/shifa-gafoor.jpg' }
+      ]
+    };
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>
