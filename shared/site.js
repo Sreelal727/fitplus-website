@@ -16,13 +16,14 @@
   body.prepend(top);
 
   /* the sections below the hero — identical on every option so only the hero differs */
+  /* the six departments of Hawaii Fit Plus, in the client's order */
   var care=[
-    ['fitness','Fitness & Recovery','Strength, conditioning and guided recovery.'],
-    ['skin','Skincare','Dermatologist-led skin programmes.'],
-    ['physio','Physio & Wellness','Pain relief, rehab and movement health.'],
-    ['styling','Styling & Grooming','Wardrobe, hair and grooming.'],
-    ['cafe','Cafe & Diet','Macro-counted meals and diet coaching.'],
-    ['mind','Mind','Confidential time with a clinical psychologist.']
+    ['fitness','Fitness & Recovery','Guided EMS sessions with a coach, then a recovery suite to rebuild.',['EMS training','Aerobic studio','Red light, sauna & ice bath'],'Sharaf Mishal','fitness'],
+    ['physio','Physio & Rehab','We find the cause of pain, not just where it shows up.',['Physiotherapy','Post-surgery rehab','Wellness massage'],'Dr Mashood','physio'],
+    ['mind','Mental Wellness','Private, unhurried sessions. What you share stays in the room.',['One-to-one counselling','Stress & sleep','Habit coaching'],'Shifa Gafoor','mind'],
+    ['skin','Skin Clinic','Every plan begins with a doctor’s consultation, not a price list.',['Skin treatments','Body toning','Doctor-approved skincare'],'Dr Salmanul Faris','skin'],
+    ['cafe','Resto Cafe','Fresh high-protein food, matched to your nutrition plan.',['High-protein meals','Half-cooked food to take home','Supplements'],'Shameer P','cafe'],
+    ['styling','Personal Grooming','A calm, private salon by appointment. No waiting, no rush.',['Haircuts & beard care','Hair & scalp treatments','Occasion grooming'],'Sajeer','grooming']
   ];
   var rest=document.getElementById('rest');
   if(rest){
@@ -30,10 +31,11 @@
       '<section class="sec statement"><div class="wrap"><span class="eyebrow rv">The Fitplus way</span>'+
       '<p id="statement">Your coach, your dermatologist, your physio and your dietitian, under one roof and <em>talking to each other</em>, so you never have to hold it all together alone.</p></div></section>'+
       '<section class="sec" id="care" style="padding-top:0"><div class="wrap">'+
-        '<div class="care-head"><h2 class="serif rv">Six kinds of care.<br><em style="color:var(--sage)">One of you.</em></h2>'+
-        '<p class="rv d1">Each area is led by its own specialist, and every specialist works from the same plan for you.</p></div>'+
-        '<div class="cards">'+care.map(function(c,i){return '<a class="card rv d'+(i%3)+'"><img data-speed=".06" src="../assets/photos/'+c[0]+'.jpg" alt="" loading="lazy">'+
-          '<span class="n">0'+(i+1)+'</span><div class="txt"><h3>'+c[1]+'</h3><p>'+c[2]+'</p></div></a>'}).join('')+
+        '<div class="care-head"><div><span class="eyebrow rv">Everything you need, gently connected</span><h2 class="serif rv">Hawaii <em style="color:var(--sage)">Fit Plus</em></h2></div>'+
+        '<p class="rv d1">Six departments under one name. Each has its own lead specialist, and all of them work from the same plan for you.</p></div>'+
+        '<div class="cards">'+care.map(function(c,i){return '<a class="card rv d'+(i%3)+'" href="../studios/'+c[5]+'.html"><div class="ph"><img src="../assets/photos/'+c[0]+'.jpg" alt="" loading="lazy"></div>'+
+          '<div class="txt"><span class="n">0'+(i+1)+'</span><h3>'+c[1]+'</h3><p>'+c[2]+'</p><ul>'+c[3].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+
+          '<div class="lead"><span>Lead: <b>'+c[4]+'</b></span><span class="det">Details →</span></div></div></a>'}).join('')+
         '</div></div></section>'+
       '<section class="pause" id="pause"><img data-speed=".14" src="../assets/photos/massage.jpg" alt="" loading="lazy">'+
         '<div><blockquote class="rv">Balance is a practice, not a destination.</blockquote><small class="rv d1">Fitplus · Thriving Life</small></div></section>'+

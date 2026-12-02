@@ -133,7 +133,7 @@ STUDIOS = [
     ],
   ),
   dict(
-    slug="grooming", short="Grooming", name="Salon & Grooming", brand="Fitplus Salon",
+    slug="grooming", short="Grooming", name="Personal Grooming", brand="Fitplus Salon",
     tones=["#F4EFE7", "#F2ECE4", "#EFEAE1", "#EBE9E0", "#EDE9E0", "#E7E8DE"],
     title=("Looking like yourself,", "only more so."),
     intro="Haircuts, beard care, hair and scalp treatments and occasion looks, in an unhurried salon where the person in the chair matters more than the trend.",
@@ -173,7 +173,7 @@ STUDIOS = [
     ],
   ),
   dict(
-    slug="cafe", short="Cafe", name="Resto-Cafe", brand="Hawaii Resto-Cafe",
+    slug="cafe", short="Cafe", name="Resto Cafe", brand="Hawaii Resto-Cafe",
     tones=["#F2EFE4", "#F0ECE1", "#EDEADE", "#E9E8DD", "#EBE9DE", "#E5E7DB"],
     title=("Food that fits", "your plan and your day."),
     intro="High-protein, good-fat meals cooked fresh in our own kitchen, half-cooked dishes to finish at home, clean raw ingredients and trusted supplements, all in one place.",
@@ -214,7 +214,7 @@ STUDIOS = [
     ],
   ),
   dict(
-    slug="mind", short="Mind", name="Mind & Counselling", brand="Fitplus Counselling",
+    slug="mind", short="Mind", name="Mental Wellness", brand="Fitplus Counselling",
     tones=["#EFEFE6", "#ECECE3", "#EAEAE1", "#E6E8DF", "#E8E9E0", "#E2E7DC"],
     title=("A quiet room", "for a busy mind."),
     intro="Private, unhurried counselling for stress, sleep, relationships and the weight of everyday life. Because most of wellness happens on the inside.",
@@ -255,7 +255,19 @@ STUDIOS = [
   ),
 ]
 
+# the client's order: Hawaii Fit Plus first, its departments below it
+ORDER = ["fitness", "physio", "mind", "skin", "cafe", "grooming"]
+STUDIOS = sorted(STUDIOS, key=lambda s: ORDER.index(s["slug"]))
 BY = {s["slug"]: s for s in STUDIOS}
+
+
+def dept_logo(s):
+    """The department's own logo from the brand book, once it is in assets/depts/; until then a marked place for it."""
+    for ext in ("svg", "png", "webp"):
+        if os.path.exists(os.path.join(HERE, "..", "assets", "depts", f'{s["slug"]}.{ext}')):
+            return f'<img class="dept-logo" src="{A}/depts/{s["slug"]}.{ext}" alt="{e(s["name"])}">'
+    return f'<span class="dept-slot" title="Department logo from the brand book goes here"><span class="mk"></span>{e(s["name"])}</span>'
+
 # section colours, top to bottom: hero, story, services, pause + path, joined, lead
 TONES = ["#12322B", "#FEFDF5", "#1B473D", "#12322B", "#FEFDF5", "#12322B"]
 NAV = "".join(f'<a href="{s["slug"]}.html"{{here_{s["slug"]}}}>{s["short"]}</a>' for s in STUDIOS)
@@ -308,7 +320,7 @@ def page(i, s):
 <header class="top" id="top">
   <div class="in">
     <a href="../home/"><img class="logo l" src="{A}/brand/logo_light.webp" alt="Fitplus home"><img class="logo d" src="{A}/brand/logo_dark.webp" alt=""></a>
-    <nav aria-label="Studios">{nav}</nav>
+    <nav aria-label="Departments">{nav}</nav>
     <a class="cta" href="#join">Enquire</a>
   </div>
 </header>
@@ -319,12 +331,12 @@ def page(i, s):
     <div class="glow"></div>
     <div class="melt"><img id="heroImg" src="{A}/{s["hero"][0]}" alt="{e(s["hero"][2])}" style="object-position:{s["hero"][1]}"></div>
     <div class="copy" id="heroCopy"><div>
-      <a class="crumb fade" href="../home/#studios"><span class="ar"></span>All studios</a>
-      <span class="brand fade"><span class="plus"></span>Studio {num} · {e(s["brand"])}</span>
+      <a class="crumb fade" href="../home/#studios"><span class="ar"></span>Hawaii Fit Plus</a>
+      <div class="dept fade"><span class="brand"><span class="plus"></span>Hawaii Fit Plus · Department {num}</span>{dept_logo(s)}</div>
       <h1 class="serif lines"><span><i>{e(s["title"][0])}</i></span><span><i><em>{e(s["title"][1])}</em></i></span></h1>
       <p class="intro fade" style="transition-delay:.7s">{e(s["intro"])}</p>
       <div class="facts fade" style="transition-delay:1s">
-        <div><small>Studio</small><b>{e(s["name"])}</b></div>
+        <div><small>Department</small><b>{e(s["name"])}</b></div>
         <div><small>Led by</small><b><a href="#lead">{e(lname)}</a></b></div>
         <div><small>Good for</small><b>{e(", ".join(s["good"][:3]))}</b></div>
       </div>
@@ -388,7 +400,7 @@ def page(i, s):
   <a class="next" href="{nxt["slug"]}.html" data-tone="{TONES[0]}" data-dark>
     <div class="img"><img src="{A}/{nxt["hero"][0]}" alt="" loading="lazy" style="object-position:{nxt["hero"][1]}"></div>
     <div class="t wrap">
-      <span class="eyebrow">Next studio · {(i + 2 if i + 1 < len(STUDIOS) else 1):02d}</span>
+      <span class="eyebrow">Next department · {(i + 2 if i + 1 < len(STUDIOS) else 1):02d}</span>
       <h2 class="serif">{e(nxt["name"])} <span class="ar"></span></h2>
       <p>{e(nxt["intro"].split(". ")[0].rstrip(".") + ".")}</p>
     </div>
@@ -414,7 +426,7 @@ def page(i, s):
     <div class="wrap">
       <div class="cols">
         <div><h4>Fitplus</h4><p>Thriving Life.<br>A wellness destination by Hawaii.</p></div>
-        <div><h4>Studios</h4><p>{"<br>".join(f'<a href="{x["slug"]}.html">{e(x["name"])}</a>' for x in STUDIOS)}</p></div>
+        <div><h4>Hawaii Fit Plus</h4><p>{"<br>".join(f'<a href="{x["slug"]}.html">{e(x["name"])}</a>' for x in STUDIOS)}</p></div>
         <div><h4>Explore</h4><p><a href="../home/#philosophy">Why Fitplus</a><br><a href="../home/#team">Our team</a><br><a href="../home/#faq">Questions</a></p></div>
         <div><h4>Visit</h4><p>Club address goes here<br>City, State PIN</p></div>
         <div><h4>Talk to us</h4><p>Phone goes here<br>hello@example.com</p></div>

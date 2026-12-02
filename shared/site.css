@@ -55,15 +55,21 @@ body.pre .top{opacity:0}
 .care-head h2{font-size:clamp(36px,4.6vw,64px)}
 .care-head p{max-width:34ch;color:var(--muted)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px)}
-.card{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:var(--sand);isolation:isolate}
-.card img{position:absolute;inset:0;width:100%;height:118%;object-fit:cover;filter:saturate(.82);transition:transform 2.4s var(--ease),filter 1.2s}
-.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,40,34,0) 40%,rgba(27,40,34,.62));transition:opacity 1s}
-.card .txt{position:absolute;left:26px;right:26px;bottom:24px;z-index:1;color:var(--cream)}
-.card h3{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.3vw,32px);line-height:1.1}
-.card p{font-size:14px;opacity:.82;margin-top:6px;max-height:0;overflow:hidden;transition:max-height 1s var(--ease),opacity 1s}
-.card .n{position:absolute;top:22px;left:26px;z-index:1;font-size:11px;letter-spacing:.24em;color:var(--cream);opacity:.8}
-.card:hover img{transform:scale(1.05);filter:saturate(1)}
-.card:hover p{max-height:60px}
+.card{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#FEFDF5;border:1px solid rgba(63,52,45,.08);box-shadow:0 18px 50px rgba(63,52,45,.06);transition:transform 1s var(--ease),box-shadow 1s}
+.card .ph{height:230px;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.85);transition:transform 2.4s var(--ease),filter 1.2s}
+.card .txt{display:flex;flex-direction:column;gap:8px;padding:22px 24px 22px;flex:1;color:var(--ink)}
+.card .n{font-size:11px;font-weight:600;letter-spacing:.24em;color:var(--sage)}
+.card h3{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.1vw,30px);line-height:1.1}
+.card p{font-size:14.5px;color:var(--muted)}
+.card ul{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:6px;font-size:14px}
+.card li{display:flex;align-items:center;gap:10px}
+.card li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sage);flex:none}
+.card .lead{margin-top:auto;padding-top:14px;border-top:1px solid rgba(63,52,45,.1);display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--muted)}
+.card .lead b{color:var(--ink);font-weight:600}
+.card .det{color:var(--rust);font-weight:600;white-space:nowrap}
+.card:hover{transform:translateY(-4px);box-shadow:0 26px 60px rgba(63,52,45,.1)}
+.card:hover .ph img{transform:scale(1.05);filter:saturate(1)}
 
 .pause{position:relative;height:min(86vh,760px);overflow:hidden;display:grid;place-items:center;text-align:center;color:var(--cream)}
 .pause img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;filter:saturate(.7) brightness(.78)}
@@ -93,8 +99,7 @@ body.pre .top{opacity:0}
   .top .wrap{height:72px}
   .cards{grid-template-columns:1fr 1fr}
   .care-head{flex-direction:column;align-items:flex-start}
-  .card p{display:none}
   .foot .cols{grid-template-columns:1fr 1fr}
 }
-@media(max-width:520px){.cards{grid-template-columns:1fr}.card{aspect-ratio:5/4}.card p{display:block;max-height:none}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}

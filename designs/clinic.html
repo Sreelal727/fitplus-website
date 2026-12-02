@@ -173,7 +173,7 @@ a{color:#1B473D}a:hover{color:#0F2E27}
 <article class="card rv">
 <div class="imgbox" style="height: 240px"><img src="{{ s.img }}" alt="{{ s.name }}" style="width: 100%; height: 100%; object-fit: cover"></div>
 <div style="padding: 26px; display: flex; flex-direction: column; gap: 12px; flex: 1">
-<div style="font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #2F8A6C">{{ s.n }} · {{ s.brand }}</div>
+<div style="font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #2F8A6C">{{ s.n }}</div>
 <h3 style="font-size: 23px; font-weight: 800; color: #0F2E27">{{ s.name }}</h3>
 <p class="muted" style="margin: 0; font-size: 15px">{{ s.desc }}</p>
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px">
@@ -333,11 +333,11 @@ class Component extends DCLogic {
       ],
       studios: [
         { n: '01', brand: 'Hawaii Fit Plus', name: 'Fitness & Recovery', desc: 'Guided EMS sessions with a coach, then a recovery suite to rebuild.', items: ['EMS training', 'Aerobic studio', 'Red light, sauna & ice bath'], lead: 'Sharaf Mishal', img: '../assets/studios/fitness.jpg' },
-        { n: '02', brand: 'Hawaii Skin Clinic', name: 'Skin Clinic', desc: 'Every plan begins with a doctor’s consultation, not a price list.', items: ['Skin treatments', 'Body toning', 'Doctor-approved skincare'], lead: 'Dr Salmanul Faris', img: '../assets/studios/skin.jpg' },
-        { n: '03', brand: 'Hawaii Physio & Rehab', name: 'Physio & Rehab', desc: 'We find the cause of pain, not just where it shows up.', items: ['Physiotherapy', 'Post-surgery rehab', 'Wellness massage'], lead: 'Dr Mashood', img: '../assets/studios/physio.jpg' },
-        { n: '04', brand: 'Fitplus Salon', name: 'Salon & Grooming', desc: 'A calm, private salon by appointment. No waiting, no rush.', items: ['Haircuts & beard care', 'Hair & scalp treatments', 'Occasion grooming'], lead: 'Sajeer', img: '../assets/studios/styling.jpg' },
-        { n: '05', brand: 'Hawaii Resto-Cafe', name: 'Resto-Cafe', desc: 'Fresh high-protein food, matched to your nutrition plan.', items: ['High-protein meals', 'Half-cooked food to take home', 'Supplements'], lead: 'Shameer P', img: '../assets/studios/cafe.jpg' },
-        { n: '06', brand: 'Fitplus Counselling', name: 'Mind & Counselling', desc: 'Private, unhurried sessions. What you share stays in the room.', items: ['One-to-one counselling', 'Stress & sleep', 'Habit coaching'], lead: 'Shifa Gafoor', img: '../assets/studios/mind.jpg' }
+        { n: '02', brand: 'Hawaii Fit Plus', name: 'Physio & Rehab', desc: 'We find the cause of pain, not just where it shows up.', items: ['Physiotherapy', 'Post-surgery rehab', 'Wellness massage'], lead: 'Dr Mashood', img: '../assets/studios/physio.jpg' },
+        { n: '03', brand: 'Hawaii Fit Plus', name: 'Mental Wellness', desc: 'Private, unhurried sessions. What you share stays in the room.', items: ['One-to-one counselling', 'Stress & sleep', 'Habit coaching'], lead: 'Shifa Gafoor', img: '../assets/studios/mind.jpg' },
+        { n: '04', brand: 'Hawaii Fit Plus', name: 'Skin Clinic', desc: 'Every plan begins with a doctor’s consultation, not a price list.', items: ['Skin treatments', 'Body toning', 'Doctor-approved skincare'], lead: 'Dr Salmanul Faris', img: '../assets/studios/skin.jpg' },
+        { n: '05', brand: 'Hawaii Fit Plus', name: 'Resto Cafe', desc: 'Fresh high-protein food, matched to your nutrition plan.', items: ['High-protein meals', 'Half-cooked food to take home', 'Supplements'], lead: 'Shameer P', img: '../assets/studios/cafe.jpg' },
+        { n: '06', brand: 'Hawaii Fit Plus', name: 'Personal Grooming', desc: 'A calm, private salon by appointment. No waiting, no rush.', items: ['Haircuts & beard care', 'Hair & scalp treatments', 'Occasion grooming'], lead: 'Sajeer', img: '../assets/studios/styling.jpg' }
       ],
       team: [
         { name: 'Sharaf Mishal', role: 'Head of Fitness', area: 'EMS · Aerobics · Recovery', img: '../assets/team/sharaf-mishal.jpg' },

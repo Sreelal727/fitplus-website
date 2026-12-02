@@ -412,3 +412,12 @@ form .btn:hover{background:var(--paper)}
 .foot{background:var(--g0)}
 .foot .big{opacity:.06}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.wall img{animation:none}.lines span i{transform:none}.fade{opacity:1;transform:none}.s-hero .melt img{animation:none}}
+
+/* Hawaii Fit Plus, with the department's own logo under it */
+.dept{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:26px}
+.dept .brand{margin-bottom:0}
+.dept-logo{height:46px;width:auto}
+.dept-slot{display:inline-flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;border:1px dashed rgba(243,241,231,.45);border-radius:14px;font-family:var(--serif);font-weight:300;font-size:19px;color:var(--cream)}
+.dept-slot .mk{width:30px;height:30px;border-radius:9px;background:rgba(243,241,231,.14);position:relative;flex:none}
+.dept-slot .mk::before,.dept-slot .mk::after{content:"";position:absolute;left:50%;top:50%;background:rgba(243,241,231,.7);translate:-50% -50%}
+.dept-slot .mk::before{width:12px;height:1.5px}.dept-slot .mk::after{width:1.5px;height:12px}

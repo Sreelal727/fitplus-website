@@ -133,7 +133,7 @@ body.pre .top{opacity:0}
   linear-gradient(180deg,rgba(12,36,32,.5) 0%,rgba(12,36,32,0) 30%,rgba(12,36,32,0) 60%,rgba(12,36,32,.6) 100%)}
 .hero .copy{position:absolute;left:0;right:0;bottom:clamp(60px,11vh,120px);max-width:1300px;margin:0 auto;padding:0 var(--gut);color:var(--pale);will-change:transform,opacity}
 .hero .ey{color:var(--peach);margin-bottom:18px}
-.mega{font-size:clamp(66px,10.5vw,164px);line-height:.94;letter-spacing:-.035em}
+.mega{font-size:clamp(46px,6.8vw,108px);line-height:.96;letter-spacing:-.03em}
 .mega em{color:var(--peach)}
 .mega .line{display:block;overflow:hidden;padding:0 .1em .08em 0}
 .mega .line>span{display:block}
@@ -208,7 +208,7 @@ body.go .cue{opacity:1}
 .rail{width:100%}
 .cards{display:flex;gap:clamp(18px,2.2vw,32px);padding:0 var(--gut);width:max-content;will-change:transform}
 .card{display:flex;flex-direction:column;width:clamp(250px,24vw,360px);flex:none}
-.card .arch{height:min(40vh,440px);width:100%;border-radius:999px 999px 26px 26px}
+.card .arch{height:min(30vh,360px);width:100%;border-radius:999px 999px 26px 26px}
 .card{width:clamp(240px,min(24vw,34vh),360px)}
 .card .arch img{transition:scale 1.6s var(--calm)}
 .card:hover .arch img{scale:1.07}
@@ -216,7 +216,12 @@ body.go .cue{opacity:1}
 .card h3{font-size:clamp(26px,2.2vw,32px);line-height:1.1;margin:6px 0 8px;transition:color .4s}
 .card:hover h3{color:var(--peach)}
 .card p{font-size:15px;color:var(--soft)}
-.card .led{font-size:14px;color:rgba(243,241,231,.7);margin-top:10px}
+.card .led{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:rgba(243,241,231,.7);margin-top:14px;padding-top:12px;border-top:1px solid rgba(243,241,231,.16)}
+.card .led b{font-weight:600;color:var(--pale)}
+.card .led .det{color:var(--peach);font-weight:500;white-space:nowrap}
+.card .pts{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px;font-size:14px;color:rgba(243,241,231,.82)}
+.card .pts li{display:flex;align-items:center;gap:10px}
+.card .pts li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--peach);flex:none}
 .studios .progress{width:100%;height:1px;position:relative}
 .studios .progress::before{content:"";position:absolute;left:var(--gut);right:var(--gut);top:0;height:1px;background:rgba(243,241,231,.14)}
 .studios .progress i{position:absolute;left:var(--gut);top:0;height:1px;width:calc(100% - var(--gut) * 2);background:var(--peach);transform:scaleX(0);transform-origin:0 50%}
