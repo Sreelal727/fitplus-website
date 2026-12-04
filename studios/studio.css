@@ -354,8 +354,8 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .story,.services,.joined,.lead,.join{position:relative;border-radius:var(--sheet) var(--sheet) 0 0;margin-top:calc(var(--sheet) * -1)}
 .path{position:relative}
 /* arched photographs */
-.s-hero .melt,.s-hero .melt img{border-radius:999px 999px 28px 28px}
-.person figure{border-radius:999px 999px 24px 24px}
+.s-hero .melt,.s-hero .melt img{border-radius:22px}
+.person figure{border-radius:16px}
 /* dark rooms */
 .s-hero,.services,.lead,.join{color:var(--paper)}
 .s-hero,.lead,.join{background:var(--g1)}
