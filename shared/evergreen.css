@@ -200,13 +200,19 @@ body.go .cue{opacity:1}
 
 /* ── studios: pinned, then a slow walk sideways ── */
 .studios{padding:0}
-.studios .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,4vh,48px);overflow:hidden;padding:110px 0 50px}
+.studios .pin{position:relative;display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,4vh,48px);overflow:hidden;padding:clamp(110px,12vw,150px) 0 clamp(90px,10vw,130px)}
 .studios .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 60px;width:100%}
 .studios .head .h2{margin-bottom:0;font-size:clamp(36px,min(4.6vw,7.4vh),70px)}
 .studios .head p{font-size:15px}
 .studios .head p{color:var(--soft);max-width:40ch}
 .rail{width:100%}
-.cards{display:flex;gap:clamp(18px,2.2vw,32px);padding:0 var(--gut);width:max-content;will-change:transform}
+.cards{display:flex;width:max-content;will-change:transform;animation:drift 70s linear infinite}
+.cards>.card{margin-right:clamp(16px,1.8vw,26px)}
+/* a slow, endless drift right to left; the second copy makes it seamless */
+@keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.rail{-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.rail:hover .cards,.rail:focus-within .cards{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.cards{animation:none}.rail{overflow-x:auto}}
 .card{display:flex;flex-direction:column;width:clamp(250px,24vw,360px);flex:none}
 .card .arch{height:min(30vh,360px);width:100%;border-radius:22px}
 .card{width:clamp(230px,min(21vw,36vh),300px)}
@@ -322,10 +328,8 @@ body.go .cue{opacity:1}
   .figures li:nth-child(3){padding-left:0;border-left:0}
   .philosophy .spacer{display:none}
   .arch.breakout{position:relative;left:auto;top:auto;width:min(78%,380px);margin:calc(clamp(140px,15vw,200px) * -1 - 60px) 0 60px var(--gut)}
-  .studios .pin{position:relative;height:auto;padding:120px 0 90px}
-  .rail{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .rail::-webkit-scrollbar{display:none}
-  .card{scroll-snap-align:start;scroll-margin-left:var(--gut);width:76vw}
+  .studios .pin{padding:110px 0 80px}
+  .card{width:min(72vw,280px)}
   .card .arch{height:auto;aspect-ratio:4/5}
   .studios .progress{display:none}
   .steps{gap:40px;padding-top:0;padding-left:36px}

@@ -98,9 +98,9 @@
   var form=$('#joinForm');
   form.addEventListener('submit',function(e){e.preventDefault();$('.sent',form).hidden=false;$('button',form).textContent='Thank you'});
 
-  /* a soft aura follows the pointer; over a studio card it says "Step inside" */
-  var cur=$('#cursor'), cx=-100, cy=-100, tx=-100, ty=-100;
-  if(cur&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
+  /* the normal pointer is used everywhere (no following aura) */
+  var cur=null, cx=-100, cy=-100, tx=-100, ty=-100;
+  if(false){
     var label=cur.firstElementChild;
     addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;cur.classList.add('on')});
     document.addEventListener('pointerleave',function(){cur.classList.remove('on')});
@@ -111,11 +111,14 @@
     });
   } else cur=null;
 
-  /* the studios: hold the page still and walk sideways through the six rooms */
+  /* the studios drift slowly right to left, forever: a second, hidden-from-readers copy follows the first */
   var studios=$('#studios'), cards=$('#cards'), railBar=$('#railBar'), dist=0;
+  if(cards&&!cards.dataset.loop){
+    cards.dataset.loop='1';
+    [].slice.call(cards.children).forEach(function(c){var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');k.tabIndex=-1;cards.appendChild(k)});
+  }
   function layout(){
-    if(mobile.matches||reduce){studios.style.height='';cards.style.transform='';dist=0}
-    else{dist=Math.max(0,cards.scrollWidth-innerWidth);studios.style.height=(innerHeight+dist)+'px'}
+    studios.style.height='';dist=0;
     if(lenis) lenis.resize();
   }
   layout(); addEventListener('resize',layout); addEventListener('load',layout);
