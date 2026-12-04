@@ -17,14 +17,21 @@
 
   /* the sections below the hero — identical on every option so only the hero differs */
   /* the six departments of Hawaii Fit Plus, in the client's order */
+  /* the six departments of Hawaii Fit Plus, in the client's order, styled after the brand guidelines */
   var care=[
-    ['fitness','Fitness & Recovery','Guided EMS sessions with a coach, then a recovery suite to rebuild.',['EMS training','Aerobic studio','Red light, sauna & ice bath'],'Sharaf Mishal','fitness'],
-    ['physio','Physio & Rehab','We find the cause of pain, not just where it shows up.',['Physiotherapy','Post-surgery rehab','Wellness massage'],'Dr Mashood','physio'],
-    ['mind','Mental Wellness','Private, unhurried sessions. What you share stays in the room.',['One-to-one counselling','Stress & sleep','Habit coaching'],'Shifa Gafoor','mind'],
-    ['skin','Skin Clinic','Every plan begins with a doctor’s consultation, not a price list.',['Skin treatments','Body toning','Doctor-approved skincare'],'Dr Salmanul Faris','skin'],
-    ['cafe','Resto Cafe','Fresh high-protein food, matched to your nutrition plan.',['High-protein meals','Half-cooked food to take home','Supplements'],'Shameer P','cafe'],
-    ['styling','Personal Grooming','A calm, private salon by appointment. No waiting, no rush.',['Haircuts & beard care','Hair & scalp treatments','Occasion grooming'],'Sajeer','grooming']
+    ['fitness','fitness','Fitness & Recovery','Active fitness and EMS training.','Strength · Fitness · Recovery'],
+    ['physio','physio','Physio & Rehab','Clinical recovery and physical mobility.','Precision · Trust · Renewal'],
+    ['mind','mind','Mental Wellness','Private, unhurried counselling.','Calm · Clarity · Balance'],
+    ['skin','skin','Skin Clinic','Advanced facial treatments.','Gentle · Serene · Refined'],
+    ['cafe','cafe','Resto Cafe','Fresh dining and everyday nutrition.','Fresh · Nourishing · Everyday'],
+    ['styling','grooming','Personal Grooming','Calm, private grooming by appointment.','Private · Precise · Polished']
   ];
+  /* HAWAII over the department name, spread to the same width */
+  function lockup(name){
+    var serif=name==='Skin Clinic'?' serif':'';
+    return '<span class="lockup"><i class="hw" role="img" aria-label="Hawaii"></i><span class="sub'+serif+'">'+
+      name.toUpperCase().split('').map(function(ch){return '<i>'+(ch===' '?'&nbsp;':ch==='&'?'&amp;':ch)+'</i>'}).join('')+'</span></span>';
+  }
   var rest=document.getElementById('rest');
   if(rest){
     rest.innerHTML=
@@ -33,9 +40,8 @@
       '<section class="sec" id="care" style="padding-top:0"><div class="wrap">'+
         '<div class="care-head"><div><span class="eyebrow rv">Everything you need, gently connected</span><h2 class="serif rv">Hawaii <em style="color:var(--sage)">Fit Plus</em></h2></div>'+
         '<p class="rv d1">Six departments under one name. Each has its own lead specialist, and all of them work from the same plan for you.</p></div>'+
-        '<div class="cards">'+care.map(function(c,i){return '<a class="card rv d'+(i%3)+'" href="../studios/'+c[5]+'.html"><div class="ph"><img src="../assets/photos/'+c[0]+'.jpg" alt="" loading="lazy"></div>'+
-          '<div class="txt"><span class="n">0'+(i+1)+'</span><h3>'+c[1]+'</h3><p>'+c[2]+'</p><ul>'+c[3].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+
-          '<div class="lead"><span>Lead: <b>'+c[4]+'</b></span><span class="det">Details →</span></div></div></a>'}).join('')+
+        '<div class="cards">'+care.map(function(c,i){return '<a class="eco d-'+c[1]+' rv d'+(i%3)+'" href="../studios/'+c[1]+'.html"><div class="ph"><img src="../assets/photos/'+c[0]+'.jpg" alt="" loading="lazy"></div>'+
+          '<div class="pn"><span class="no">0'+(i+1)+'</span>'+lockup(c[2])+'<p class="line">'+c[3]+'</p><span class="tag">'+c[4]+'</span><span class="go">Step inside</span></div></a>'}).join('')+
         '</div></div></section>'+
       '<section class="pause" id="pause"><img data-speed=".14" src="../assets/photos/massage.jpg" alt="" loading="lazy">'+
         '<div><blockquote class="rv">Balance is a practice, not a destination.</blockquote><small class="rv d1">Fitplus · Thriving Life</small></div></section>'+

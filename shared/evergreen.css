@@ -209,7 +209,8 @@ body.go .cue{opacity:1}
 .cards{display:flex;gap:clamp(18px,2.2vw,32px);padding:0 var(--gut);width:max-content;will-change:transform}
 .card{display:flex;flex-direction:column;width:clamp(250px,24vw,360px);flex:none}
 .card .arch{height:min(30vh,360px);width:100%;border-radius:999px 999px 26px 26px}
-.card{width:clamp(240px,min(24vw,34vh),360px)}
+.card{width:clamp(230px,min(21vw,36vh),300px)}
+.card.eco .lockup{--lw:156px}
 .card .arch img{transition:scale 1.6s var(--calm)}
 .card:hover .arch img{scale:1.07}
 .card .no{font-family:var(--disp);font-style:italic;font-size:16px;color:var(--peach);margin-top:20px}
@@ -254,15 +255,15 @@ body.go .cue{opacity:1}
 .team{padding:0 0 clamp(150px,16vw,220px)}
 .team .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:64px}
 .team .head p{max-width:40ch}
-.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px 36px}
-.person:nth-child(3n+2){margin-top:90px}
-.person .arch{aspect-ratio:4/5;border-radius:999px 999px 28px 28px}
+.people{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:40px 26px}
+.person{text-align:center}
+.person .arch{width:min(100%,150px);aspect-ratio:4/5;margin:0 auto;border-radius:999px 999px 22px 22px}
 .person .arch img{transition:scale 1.6s var(--calm)}
 .person:hover .arch img{scale:1.06}
-.person h3{font-size:30px;color:var(--green);margin-top:22px}
-.person a{display:inline-block;font-family:var(--disp);font-style:italic;font-size:17px;color:var(--rust);margin:2px 0 8px}
+.person h3{font-size:20px;color:var(--green);margin-top:16px}
+.person a{display:inline-block;font-family:var(--disp);font-style:italic;font-size:14.5px;color:var(--rust);margin:2px 0 6px}
 .person a:hover{text-decoration:underline}
-.person p{font-size:15px;max-width:36ch}
+.person p{font-size:13px;line-height:1.5;max-width:24ch;margin:0 auto;color:var(--muted,#6b6158)}
 .team .note{margin-top:70px;max-width:70ch}
 
 /* ── questions ── */
@@ -331,9 +332,7 @@ body.go .cue{opacity:1}
   .steps .line{left:7px;right:auto;top:0;bottom:0;width:1px;height:auto}
   .steps .line i{transform:scaleY(0);transform-origin:50% 0}
   .step .dot{left:-36px;top:6px}
-  .people{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 20px}
-  .person:nth-child(3n+2){margin-top:0}
-  .person:nth-child(2n){margin-top:60px}
+  .people{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 16px}
   .faq .side{position:static}
   .foot .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
   .foot .cols>div:first-child{grid-column:1/-1}
@@ -343,8 +342,7 @@ body.go .cue{opacity:1}
   .hero .haze{background:linear-gradient(180deg,rgba(12,36,32,.45) 0%,rgba(12,36,32,.35) 22%,rgba(12,36,32,.78) 42%,rgba(12,36,32,.92) 62%,rgba(12,36,32,.94) 100%)}
 }
 @media (max-width:600px){
-  .people{grid-template-columns:minmax(0,1fr)}
-  .person:nth-child(2n){margin-top:0}
+  .people{grid-template-columns:repeat(2,minmax(0,1fr))}
   .founder{flex-direction:column;align-items:flex-start}
   .join form{padding:22px}
   .pause .frame,.join .frame{border-radius:28px}

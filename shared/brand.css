@@ -1,0 +1,39 @@
+/* Hawaii Fit Plus sub-brands, after the brand guidelines: the HAWAII wordmark over the
+   department name, each department in its own colour, and the "wellness ecosystem" card:
+   a photograph above a coloured panel with one short line. */
+
+/* department colours (guidelines: Forest Green, Rich Soil, Wild Leaf, Warm Skin, Deep Roots, Still Water) */
+.d-fitness{--d-bg:#EEEBE1;--d-fg:#1D473D;--d-soft:rgba(29,71,61,.7)}
+.d-physio{--d-bg:#A08F79;--d-fg:#FBF8F2;--d-soft:rgba(251,248,242,.82)}
+.d-mind{--d-bg:#4B3729;--d-fg:#EBE8DE;--d-soft:rgba(235,232,222,.78)}
+.d-skin{--d-bg:#B26A43;--d-fg:#FDF6EF;--d-soft:rgba(253,246,239,.84)}
+.d-cafe{--d-bg:#627052;--d-fg:#F4F5EE;--d-soft:rgba(244,245,238,.82)}
+.d-grooming{--d-bg:#D8E4EF;--d-fg:#1D473D;--d-soft:rgba(29,71,61,.72)}
+
+/* the lockup: HAWAII, and the department name spread to the same width */
+.lockup{display:inline-flex;flex-direction:column;gap:.34em;width:var(--lw,170px);color:currentColor;line-height:1}
+.lockup .hw{display:block;width:100%;aspect-ratio:240.2/48;background:currentColor;
+  -webkit-mask:url(../assets/brand/hawaii-word.svg) center/contain no-repeat;mask:url(../assets/brand/hawaii-word.svg) center/contain no-repeat}
+.lockup .sub{display:flex;justify-content:space-between;font-family:'Jost',system-ui,sans-serif;font-weight:400;font-size:calc(var(--lw,170px) * .074);letter-spacing:0;text-transform:uppercase}
+.lockup .sub.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:calc(var(--lw,170px) * .088)}
+.lockup .sub i{font-style:normal}
+
+/* the ecosystem card */
+.eco{position:relative;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:var(--d-bg);color:var(--d-fg);isolation:isolate;
+  box-shadow:0 18px 44px rgba(20,30,26,.16);transition:transform .9s cubic-bezier(.2,.8,.2,1),box-shadow .9s}
+.eco .ph{position:relative;aspect-ratio:4/3.5;overflow:hidden}
+.eco .ph img{width:100%;height:100%;object-fit:cover;transition:transform 2.2s cubic-bezier(.2,.8,.2,1),filter 1.2s;filter:saturate(.9)}
+.eco .ph::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(to top,var(--d-bg),transparent);opacity:0;transition:opacity 1s}
+.eco .pn{position:static;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:22px 22px 24px}
+.eco .no{margin:0;font-family:inherit;font-style:normal;position:absolute;top:14px;left:14px;z-index:2;padding:5px 10px;border-radius:20px;background:rgba(255,255,255,.86);color:#1D473D;font-size:10.5px;font-weight:700;letter-spacing:.16em;backdrop-filter:none}
+.eco .line{max-width:none;font-size:14.5px;line-height:1.45;color:var(--d-soft);margin:2px 0 0}
+.eco .tag{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--d-fg);opacity:.9}
+.eco .go{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.06em;color:var(--d-fg);
+  opacity:0;transform:translateY(8px);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.eco .go::after{content:"→";transition:transform .6s}
+.eco:hover{transform:translateY(-6px);box-shadow:0 28px 60px rgba(20,30,26,.22)}
+.eco:hover .ph img{transform:scale(1.07);filter:saturate(1.02)}
+.eco:hover .ph::after{opacity:1}
+.eco:hover .go{opacity:1;transform:none}
+.eco:hover .go::after{transform:translateX(4px)}
+@media (hover:none){.eco .go{opacity:1;transform:none}}
